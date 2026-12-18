@@ -1,0 +1,6 @@
+{
+  "name": "RoboCore",
+  "description": "Precision robotics hardware storefront with interactive 3D inspection, technical specs, pinout diagrams, cart checkout, and order telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

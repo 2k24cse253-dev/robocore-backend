@@ -1,0 +1,194 @@
+<resources>
+    <string name="app_name">RoboCore</string>
+    <string name="brand_wordmark">ROBOCORE</string>
+    <string name="brand_tagline">Precision robotics hardware &amp; embedded telemetry.</string>
+
+    <!-- Header & Search -->
+    <string name="search_placeholder">Search Arduino, ESP32, LiDAR, servos…</string>
+    <string name="cd_brand_logo">RoboCore storefront home</string>
+    <string name="cd_wishlist">Open wishlist and saved orders</string>
+    <string name="cd_cart">Open hardware cart</string>
+    <string name="cd_search">Submit search</string>
+    <string name="cd_clear_search">Clear search query</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_close">Close</string>
+    <string name="label_cart">Cart</string>
+
+    <!-- Hero -->
+    <string name="hero_badge_mobile">REV 4.2 HARDWARE</string>
+    <string name="hero_badge_expanded">INDUSTRIAL GRADE • REV 4.2 HARDWARE</string>
+    <string name="hero_headline">BUILD THE NEXT MACHINE</string>
+    <string name="hero_subtitle_mobile">Precision microcontrollers, LiDAR modules, and high-torque actuators shipped same day across India.</string>
+    <string name="hero_subtitle_expanded">Precision-grade microcontrollers, solid-state LiDAR, and brushless actuators engineered for autonomous robotics, university labs, and rapid mechatronic prototyping.</string>
+    <string name="hero_chip_assembly">ESP32-S3 + SERVO</string>
+    <string name="hero_chip_assembly_expanded">ESP32-S3 + SERVO-25KG</string>
+    <string name="hero_chip_360">360°</string>
+    <string name="hero_chip_360_inspect">360° Inspect</string>
+    <string name="hero_chip_clock">240MHz</string>
+    <string name="hero_chip_clock_expanded">Dual-Core 240MHz</string>
+    <string name="hero_chip_ip67">IP67 Sealed</string>
+    <string name="hero_chip_precision">0.02°</string>
+    <string name="hero_chip_precision_expanded">0.02° Precision</string>
+    <string name="hero_orbit_angle">ORBIT ANGLE</string>
+    <string name="cta_explore_parts">Explore Parts</string>
+    <string name="cta_explore_components">Explore Components</string>
+    <string name="cta_3d_preview">3D Preview</string>
+    <string name="cta_watch_3d">Watch 3D Preview</string>
+    <string name="cd_hero_image">ESP32-S3 and CNC servo assembly</string>
+    <string name="cd_toggle_360">Toggle 360 degree 3D inspection</string>
+    <string name="metric_parts_value">1,400+</string>
+    <string name="metric_parts_label">Verified Parts</string>
+    <string name="metric_dispatch_value">24h</string>
+    <string name="metric_dispatch_label">CAD &amp; Dispatch</string>
+    <string name="metric_accuracy_value">99.8%</string>
+    <string name="metric_accuracy_label">Spec Accuracy</string>
+
+    <!-- Subsystems & Catalog -->
+    <string name="section_subsystems">Subsystems</string>
+    <string name="section_subsystems_expanded">Hardware Subsystems</string>
+    <string name="section_subsystems_subtitle">Select a subsystem to filter compatible components and datasheets.</string>
+    <string name="action_show_all">Show All Parts</string>
+    <string name="action_clear_filter">Clear</string>
+    <string name="section_featured_parts">Featured Parts</string>
+    <string name="section_featured_expanded">Featured Components</string>
+    <string name="catalog_skus_format">%1$d SKUs</string>
+    <string name="catalog_sku_single">1 SKU</string>
+    <string name="catalog_status_format">Showing %1$d verified hardware modules ready for same-day dispatch.</string>
+    <string name="catalog_status_single">Showing 1 verified hardware module ready for same-day dispatch.</string>
+    <string name="badge_in_stock">In Stock</string>
+    <string name="badge_in_stock_units">In Stock • %1$d Units</string>
+    <string name="action_quick_add">Quick Add +</string>
+    <string name="action_added">Added ✓</string>
+    <string name="action_added_qty">Added (%1$d) ✓</string>
+    <string name="cd_toggle_wishlist">Toggle wishlist for %1$s</string>
+    <string name="empty_catalog_title">No Matching Modules</string>
+    <string name="empty_catalog_subtitle">Try clearing your search query or switching to another robotics subsystem.</string>
+    <string name="action_reset_filters">Reset Filters</string>
+    <string name="sort_label">SORT:</string>
+    <string name="sort_popular">Engineering Popularity</string>
+    <string name="sort_price_low">Price: Low to High</string>
+    <string name="sort_price_high">Price: High to Low</string>
+    <string name="sort_rating">Highest Rated</string>
+
+    <!-- Marquee & Feature Band -->
+    <string name="marquee_protocols">SPI • I2C • UART • PWM • CAN BUS • ROS2 READY</string>
+    <string name="marquee_protocols_expanded">SPI • I2C • UART • PWM • CAN BUS • ROS2 READY • RS485 • ETHERCAT</string>
+    <string name="feature_1_title">3D Inspect Every Part</string>
+    <string name="feature_1_body">Verify mounting hole patterns, connector clearances, and pinouts in real time before ordering.</string>
+    <string name="feature_2_title">Instant Datasheet Access</string>
+    <string name="feature_2_body">Every SKU ships with verified schematics, STEP files, and Arduino/ROS2 starter libraries.</string>
+    <string name="feature_3_title">Same-Day Dispatch</string>
+    <string name="feature_3_body">Orders placed before 16:00 IST ship same day in ESD-safe industrial packaging.</string>
+
+    <!-- Footer -->
+    <string name="link_datasheet_docs">Datasheet Docs</string>
+    <string name="newsletter_placeholder">engineer@robocore.io</string>
+    <string name="action_join">Join</string>
+    <string name="action_subscribe">Subscribe</string>
+    <string name="newsletter_success">Dispatch alert subscribed for %1$s</string>
+    <string name="newsletter_error">Enter a valid engineering email address.</string>
+
+    <!-- Product Detail -->
+    <string name="badge_3d_cad">3D CAD</string>
+    <string name="badge_3d_cad_viewport">3D CAD VIEWPORT</string>
+    <string name="label_orbit">Orbit</string>
+    <string name="label_zoom">Zoom</string>
+    <string name="label_wireframe">Wireframe</string>
+    <string name="label_yaw">YAW</string>
+    <string name="label_axis_yaw">AXIS YAW</string>
+    <string name="cd_zoom">Toggle zoom</string>
+    <string name="cd_wireframe">Toggle wireframe grid</string>
+    <string name="cd_orbit">Toggle auto orbit</string>
+    <string name="sku_format">SKU: %1$s</string>
+    <string name="bulk_price_format">Bulk 10+: %1$s</string>
+    <string name="bulk_price_unit_format">Bulk 10+: %1$s / unit</string>
+    <string name="bulk_applied_note">Bulk rate active</string>
+    <string name="reviews_format">(%1$d verified engineering reviews)</string>
+    <string name="tab_specifications">Specifications</string>
+    <string name="tab_specifications_expanded">Technical Specifications</string>
+    <string name="tab_pinout">Pinout Diagram</string>
+    <string name="table_col_parameter">PARAMETER</string>
+    <string name="table_col_spec">SPECIFICATION</string>
+    <string name="table_col_notes">NOTES / TOLERANCE</string>
+    <string name="cd_decrease_qty">Decrease quantity</string>
+    <string name="cd_increase_qty">Increase quantity</string>
+    <string name="cta_add_to_cart">Add to Cart</string>
+    <string name="cta_add_to_cart_price">Add to Cart • %1$s</string>
+    <string name="breadcrumb_storefront">Storefront</string>
+    <string name="cd_pinout_image">Pinout diagram for %1$s</string>
+    <string name="pinout_tap_hint">Tap diagram to inspect</string>
+
+    <!-- Cart & Checkout -->
+    <string name="title_hardware_cart">Hardware Cart</string>
+    <string name="cart_items_badge_format">%1$d Items</string>
+    <string name="cart_item_badge_single">1 Item</string>
+    <string name="cart_qty_sku_format">Qty: %1$d • %2$s</string>
+    <string name="cd_remove_item">Remove %1$s from cart</string>
+    <string name="shipping_badge_mobile">ESD-Safe Express • FREE</string>
+    <string name="shipping_badge_expanded">ESD-Safe Same-Day Dispatch Available</string>
+    <string name="action_edit">Edit</string>
+    <string name="label_gstin_mobile">GSTIN (OPTIONAL)</string>
+    <string name="label_gstin_expanded">GSTIN FOR TAX INVOICE (OPTIONAL)</string>
+    <string name="placeholder_gstin">27AABCU9603R1ZM</string>
+    <string name="error_gstin_invalid">Enter a valid 15-character GSTIN (e.g. 27AABCU9603R1ZM) or leave blank.</string>
+    <string name="label_payment_method">PAYMENT METHOD</string>
+    <string name="payment_upi">UPI / QR</string>
+    <string name="payment_card">Card</string>
+    <string name="payment_netbank">NetBank</string>
+    <string name="payment_netbanking">NetBanking</string>
+    <string name="label_total_incl_gst">Total (incl. 18% GST)</string>
+    <string name="label_subtotal_incl_gst">Subtotal (incl. 18% GST)</string>
+    <string name="label_shipping_express">ESD-Safe Express Shipping</string>
+    <string name="label_free">FREE</string>
+    <string name="label_total_payable">Total Payable</string>
+    <string name="cta_place_order_format">Place Order • %1$s</string>
+    <string name="empty_cart_title">Your Hardware Cart Is Empty</string>
+    <string name="empty_cart_subtitle">Add microcontrollers, sensors, or high-torque actuators to prepare your bench dispatch.</string>
+    <string name="cta_browse_components">Browse Components</string>
+    <string name="dialog_edit_address_title">Shipping Destination</string>
+    <string name="dialog_edit_address_label">Lab, Campus, or Street Address</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="error_address_empty">Shipping address cannot be empty.</string>
+
+    <!-- Order Confirmation & Tracking -->
+    <string name="order_number_format">ORDER #%1$s</string>
+    <string name="badge_esd_express">ESD-SAFE EXPRESS</string>
+    <string name="order_confirmed_title">Hardware Dispatch Confirmed</string>
+    <string name="order_eta_prefix">Estimated arrival: </string>
+    <string name="order_eta_time">Tomorrow, Dec 18 by 18:00 IST</string>
+    <string name="order_eta_suffix"> • Tax invoice &amp; datasheets ready.</string>
+    <string name="cta_continue_exploring">Continue Exploring</string>
+    <string name="section_shipment_telemetry">Shipment Telemetry</string>
+    <string name="awb_format">AWB: %1$s</string>
+    <string name="telemetry_verified_title">Order Verified</string>
+    <string name="telemetry_verified_body">%1$s payment cleared &amp; stock allocated.</string>
+    <string name="telemetry_esd_title">ESD Packaging</string>
+    <string name="telemetry_esd_status">IN PROGRESS</string>
+    <string name="telemetry_esd_body">Anti-static shielding &amp; bench QC check.</string>
+    <string name="telemetry_transit_title">Air Transit</string>
+    <string name="telemetry_transit_status">PENDING</string>
+    <string name="telemetry_transit_body">Bluedart Express hub dispatch.</string>
+    <string name="telemetry_delivered_title">Delivered</string>
+    <string name="telemetry_delivered_status">TOMORROW</string>
+    <string name="telemetry_delivered_body">Handover at %1$s.</string>
+    <string name="section_ordered_hardware">Ordered Hardware (%1$d)</string>
+    <string name="order_item_sku_qty">SKU: %1$s • Qty: %2$d</string>
+    <string name="section_dispatch_gst">Dispatch &amp; GST Summary</string>
+    <string name="label_shipping_to">SHIPPING TO</string>
+    <string name="gstin_display_format">GSTIN: %1$s</string>
+    <string name="label_payment">PAYMENT</string>
+    <string name="badge_paid">PAID</string>
+    <string name="label_total_paid">Total Paid</string>
+
+    <!-- Wishlist & Orders Sheet -->
+    <string name="sheet_tab_wishlist">Saved Parts</string>
+    <string name="sheet_tab_orders">Orders</string>
+    <string name="empty_wishlist_title">No Saved Modules Yet</string>
+    <string name="empty_wishlist_subtitle">Tap the heart icon on any component to bookmark it for your next robotics build.</string>
+    <string name="empty_orders_title">No Dispatches Yet</string>
+    <string name="empty_orders_subtitle">Completed orders and AWB shipment telemetry will appear here.</string>
+    <string name="action_add_to_cart_short">Add</string>
+    <string name="action_track">Track</string>
+    <string name="order_not_found">Order details unavailable.</string>
+</resources>

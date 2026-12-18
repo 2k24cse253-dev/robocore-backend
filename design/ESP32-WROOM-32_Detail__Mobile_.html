@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32-WROOM-32 Detail (Mobile) — ROBOCORE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f88616917c4ec16===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#07090E',
+        'electric-cyan': '#00F0FF',
+        'crimson-laser': '#FF3B30',
+        'primary': '#00F0FF',
+        'on-primary': '#002022',
+        'primary-container': '#00363A',
+        'on-primary-container': '#7DF4FF',
+        'secondary': '#FF3B30',
+        'on-secondary': '#212121',
+        'secondary-container': '#410001',
+        'on-secondary-container': '#FFDAD5',
+        'surface': '#07090E',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#0D111A',
+        'surface-container': '#111622',
+        'surface-container-high': '#1B2233',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#263147',
+        'outline-variant': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'error': '#FF3B30',
+        'on-error': '#212121',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .wireframe-overlay {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.25) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen relative flex flex-col justify-between bg-surface cyber-grid-bg overflow-x-hidden">
+
+    <!-- Contextual Mobile Header -->
+    <header class="sticky top-0 z-50 w-full bg-surface/85 backdrop-blur-xl border-b border-outline px-gutter-md h-14 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../robocore-storefront-mobile/RobocoreStorefrontMobile.html" aria-label="Back to storefront" class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="font-headline text-title-md text-on-surface">ESP32-WROOM-32</span>
+      </div>
+      <a href="../cart-checkout-mobile/CartCheckoutMobile.html" class="inline-flex items-center gap-1.5 px-3 h-9 rounded bg-surface-container border border-outline text-on-surface font-label text-label-md">
+        <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">shopping_cart</span>
+        <span id="pdp-mob-cart-badge" class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-mono text-label-md tabular-nums">3</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- 3D Model Viewer Card -->
+      <section class="rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-primary">3D CAD</span>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="mob-zoom-btn" type="button" aria-pressed="false" aria-label="Toggle zoom" class="px-2.5 py-1 rounded bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span>
+            </button>
+            <button id="mob-wireframe-btn" type="button" aria-pressed="false" aria-label="Toggle wireframe" class="px-2.5 py-1 rounded bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_on</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative rounded bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-center h-56 overflow-hidden">
+          <div id="mob-wireframe-layer" hidden aria-hidden="true" class="pointer-events-none absolute inset-0 wireframe-overlay z-10"></div>
+          <img id="mob-viewer-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDY3gG08TCOyafFdShz-DMORiG1Usl_KwGAZZlKR1PDHLDBQq5GXT3vFe2PYrvNKiWeiduw7IcZzBXx6eT0cK1VnmvjYApLDAjVSHhdJJDqQNF36MxhnwKLsxKPbhJmeVtIuwrQVIYpMjYA-KBoZ8ufQpTqD80oKScZ_FuIl89nBnK1o0Ed9LhncsDaSTiJXTI7F_u9vZBk7GTSZAMDWoG8LRoaVbU5_tCydE1MEIexuUoZ-6Lr8tW6cgk" alt="ESP32-WROOM-32 Dev Board" class="w-full h-44 object-contain drop-shadow-[0_18px_24px_rgba(0,0,0,0.85)] transition-transform duration-card-tilt" data-stitch-original-src="23595936eac6d8f2===../../images/prod_esp32_wroom.jpg">
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm pt-1">
+          <span class="font-mono text-label-md text-on-surface-variant">YAW</span>
+          <input id="mob-yaw-slider" type="range" min="-30" max="30" value="0" aria-label="Rotate 3D model" class="w-full accent-primary">
+          <span id="mob-yaw-readout" class="font-mono text-label-md text-primary tabular-nums w-9 text-right">0°</span>
+        </div>
+      </section>
+
+      <!-- Product Summary -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-label-md text-on-surface-variant">SKU: RC-MCU-ESP32W</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+        </div>
+
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">ESP32-WROOM-32 Dev Board</h1>
+
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-display-lg-mobile text-primary tabular-nums">₹271</span>
+          <span class="font-mono text-label-md text-on-surface-variant">Bulk 10+: ₹245</span>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Dual-core Xtensa LX6 @ 240MHz with WiFi, BLE 5.0, USB-C bridge, and 38 exposed GPIOs.
+        </p>
+
+        <div class="flex flex-wrap gap-1.5">
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">3.3V Logic</span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">240MHz</span>
+          <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">4MB Flash</span>
+        </div>
+      </section>
+
+      <!-- Tabbed Specs & Pinout -->
+      <section class="rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline p-gutter-md flex flex-col gap-gutter-md">
+        <div role="tablist" class="grid grid-cols-2 gap-gutter-xs">
+          <button id="mob-tab-specs" role="tab" aria-selected="true" type="button" class="py-2 rounded bg-primary-container border border-primary/50 text-on-primary-container font-label text-label-md">Specifications</button>
+          <button id="mob-tab-pinout" role="tab" aria-selected="false" type="button" class="py-2 rounded bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-md">Pinout Diagram</button>
+        </div>
+
+        <div id="mob-panel-specs" class="flex flex-col divide-y divide-outline-variant font-body text-body-md">
+          <div class="py-2.5 flex justify-between gap-2">
+            <span class="text-on-surface-variant">MCU</span>
+            <span class="font-mono text-mono-md text-on-surface text-right">Xtensa LX6 Dual-Core</span>
+          </div>
+          <div class="py-2.5 flex justify-between gap-2">
+            <span class="text-on-surface-variant">Memory</span>
+            <span class="font-mono text-mono-md text-on-surface text-right">4MB Flash / 520KB SRAM</span>
+          </div>
+          <div class="py-2.5 flex justify-between gap-2">
+            <span class="text-on-surface-variant">Voltage</span>
+            <span class="font-mono text-mono-md text-primary text-right">3.3V Logic (5V USB-C)</span>
+          </div>
+          <div class="py-2.5 flex justify-between gap-2">
+            <span class="text-on-surface-variant">Interfaces</span>
+            <span class="font-mono text-mono-md text-on-surface text-right">UART / SPI / I2C / PWM</span>
+          </div>
+        </div>
+
+        <div id="mob-panel-pinout" hidden class="flex flex-col gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBM86w0YtTOaVj0R15awpwY4QGcfibW_pouifOfuxSYmqvFLn7w7q4_YNwa3ZHLHNAEBae9AU724BBTTIUisP6Hyo-9Er3Iqt8e7hyv-MUlJiZgArfpYMjuQWF-26wAdlXCxS2IHvGGHsNB-LbqF8bmprPfFJp_MwT0EnbP-05uP_zQkS8M12Hdtt0jDZd1eUdvKutXQUl_u5-hAfd3zpKk4zjqVqj9pXjFkNW2Z97rbthTx1XOoHKuBEM4_4Bw" alt="ESP32-WROOM-32 38-pin schematic" class="w-full h-52 object-contain rounded bg-surface-container-low p-2" data-stitch-original-src="307ea708146c6d7a===../../images/esp32_pinout_diagram.jpg">
+          <p class="font-body text-body-md text-on-surface-variant">38-pin layout. Default I2C: SDA 21 / SCL 22.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Add to Cart Bar -->
+    <footer class="sticky bottom-0 z-40 bg-surface-container/95 backdrop-blur-xl border-t border-outline p-gutter-md flex items-center gap-gutter-sm">
+      <div class="inline-flex items-center rounded bg-surface-container-high border border-outline h-11">
+        <button id="mob-qty-dec" type="button" aria-label="Decrease quantity" class="w-9 h-full flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+        </button>
+        <span id="mob-qty-val" class="w-8 text-center font-mono text-mono-md text-on-surface tabular-nums">1</span>
+        <button id="mob-qty-inc" type="button" aria-label="Increase quantity" class="w-9 h-full flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        </button>
+      </div>
+
+      <button id="mob-add-btn" type="button" class="flex-1 h-11 rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs shadow-[0_0_20px_rgba(0,240,255,0.3)]">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+        <span id="mob-add-label">Add to Cart • ₹271</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const yawSlider = document.getElementById('mob-yaw-slider');
+      const yawReadout = document.getElementById('mob-yaw-readout');
+      const viewerImg = document.getElementById('mob-viewer-img');
+      const zoomBtn = document.getElementById('mob-zoom-btn');
+      const wireBtn = document.getElementById('mob-wireframe-btn');
+      const wireLayer = document.getElementById('mob-wireframe-layer');
+      let zoomed = false;
+
+      function updateTransform() {
+        if (!viewerImg) return;
+        const deg = yawSlider ? Number(yawSlider.value) : 0;
+        viewerImg.style.transform = `perspective(1000px) rotateY(${deg}deg) scale(${zoomed ? 1.15 : 1})`;
+      }
+      if (yawSlider && yawReadout) {
+        yawSlider.addEventListener('input', () => {
+          yawReadout.textContent = `${yawSlider.value}°`;
+          updateTransform();
+        });
+      }
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', () => {
+          zoomed = !zoomed;
+          zoomBtn.setAttribute('aria-pressed', String(zoomed));
+          updateTransform();
+        });
+      }
+      if (wireBtn && wireLayer) {
+        wireBtn.addEventListener('click', () => {
+          const active = wireBtn.getAttribute('aria-pressed') === 'true';
+          wireBtn.setAttribute('aria-pressed', String(!active));
+          wireLayer.hidden = active;
+        });
+      }
+
+      const tabSpecs = document.getElementById('mob-tab-specs');
+      const tabPinout = document.getElementById('mob-tab-pinout');
+      const panelSpecs = document.getElementById('mob-panel-specs');
+      const panelPinout = document.getElementById('mob-panel-pinout');
+      function switchTab(pinout) {
+        if (!tabSpecs || !tabPinout || !panelSpecs || !panelPinout) return;
+        panelSpecs.hidden = pinout;
+        panelPinout.hidden = !pinout;
+      }
+      if (tabSpecs) tabSpecs.addEventListener('click', () => switchTab(false));
+      if (tabPinout) tabPinout.addEventListener('click', () => switchTab(true));
+
+      const qtyVal = document.getElementById('mob-qty-val');
+      const addLabel = document.getElementById('mob-add-label');
+      const cartBadge = document.getElementById('pdp-mob-cart-badge');
+      let qty = 1;
+      let cart = 3;
+      function updateQty() {
+        if (qtyVal) qtyVal.textContent = String(qty);
+        if (addLabel) addLabel.textContent = `Add to Cart • ₹${(qty * 271).toLocaleString('en-IN')}`;
+      }
+      document.getElementById('mob-qty-dec')?.addEventListener('click', () => { qty = Math.max(1, qty - 1); updateQty(); });
+      document.getElementById('mob-qty-inc')?.addEventListener('click', () => { qty += 1; updateQty(); });
+      document.getElementById('mob-add-btn')?.addEventListener('click', () => {
+        cart += qty;
+        if (cartBadge) cartBadge.textContent = String(cart);
+        if (addLabel) {
+          addLabel.textContent = `Added (${qty}) ✓`;
+          setTimeout(updateQty, 900);
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

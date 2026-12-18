@@ -1,0 +1,892 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROBOCORE — Precision Robotics Hardware Store</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f88616917c4ec16===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#07090E',
+        'electric-cyan': '#00F0FF',
+        'crimson-laser': '#FF3B30',
+        'primary': '#00F0FF',
+        'on-primary': '#002022',
+        'primary-container': '#00363A',
+        'on-primary-container': '#7DF4FF',
+        'secondary': '#FF3B30',
+        'on-secondary': '#212121',
+        'secondary-container': '#410001',
+        'on-secondary-container': '#FFDAD5',
+        'surface': '#07090E',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#0D111A',
+        'surface-container': '#111622',
+        'surface-container-high': '#1B2233',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#263147',
+        'outline-variant': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'error': '#FF3B30',
+        'on-error': '#212121',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle animated cyber-grid background */
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridDrift 24s linear infinite;
+    }
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 48px 48px; }
+    }
+
+    /* Horizontal marquee animation */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* 3D perspective tilt & orbital float */
+    .perspective-stage {
+      perspective: 1000px;
+    }
+    .bento-tilt {
+      transform-style: preserve-3d;
+      transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms ease, box-shadow 250ms ease;
+    }
+    .bento-tilt:hover {
+      transform: perspective(1000px) rotateX(4deg) rotateY(-4deg) translateY(-4px);
+    }
+    @keyframes orbitalFloat {
+      0%, 100% { transform: translateY(0px) rotateY(0deg); }
+      50% { transform: translateY(-8px) rotateY(6deg); }
+    }
+    .hero-float {
+      animation: orbitalFloat 6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cyber-grid-bg, .marquee-track, .hero-float { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen relative flex flex-col bg-surface cyber-grid-bg overflow-x-hidden">
+
+    <!-- Subtle radial ambient spotlight behind hero -->
+    <div aria-hidden="true" class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-6xl h-[560px] bg-[radial-gradient(ellipse_at_top,rgba(0,240,255,0.11),transparent_68%)]"></div>
+
+    <!-- 1. STICKY GLASS NAVBAR -->
+    <header class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-xl border-b border-outline shadow-[inset_0_-1px_0_rgba(255,255,255,0.04)]">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <div class="w-9 h-9 rounded bg-primary-container border border-primary/50 flex items-center justify-center shadow-[0_0_14px_rgba(0,240,255,0.22)]">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">precision_manufacturing</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-wider text-on-surface group-hover:text-primary transition-colors duration-state-change">ROBOCORE</span>
+        </a>
+
+        <!-- Live Search Bar -->
+        <form id="navbar-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex-1 max-w-md hidden md:flex items-center bg-surface-container/90 border border-outline rounded focus-within:border-primary focus-within:shadow-[0_0_16px_rgba(0,240,255,0.18)] transition-colors duration-state-change">
+          <input id="live-search-input" type="search" aria-label="Search robotics components" placeholder="Search Arduino, ESP32, LiDAR, servos..." class="w-full bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant font-body text-body-md py-2 pl-3.5 pr-10 focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="absolute right-2.5 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+        </form>
+
+        <!-- Category Links -->
+        <nav aria-label="Primary categories" class="hidden xl:flex items-center gap-gutter-lg">
+          <a href="#catalog" data-filter-nav="microcontrollers" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Microcontrollers</span>
+          </a>
+          <a href="#catalog" data-filter-nav="sensors" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Sensors</span>
+          </a>
+          <a href="#catalog" data-filter-nav="actuators" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Motors &amp; Actuators</span>
+          </a>
+          <a href="#catalog" data-filter-nav="power" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Chassis &amp; Kits</span>
+          </a>
+        </nav>
+
+        <!-- Wishlist & Cart Actions -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="wishlist-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Wishlist" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline text-on-surface transition-colors duration-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span id="wishlist-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-4 h-4 px-1 rounded-full bg-secondary text-on-secondary font-mono text-label-md flex items-center justify-center tabular-nums">0</span>
+          </button>
+
+          <button id="cart-toggle-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Open shopping cart" class="inline-flex items-center gap-gutter-sm px-gutter-md h-10 rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-lg">Cart</span>
+            <span id="cart-count-badge" class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-mono text-label-md tabular-nums">2</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. HERO SECTION (3D SHOWCASE) -->
+      <section class="max-w-[1360px] mx-auto px-gutter-lg pt-12 pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container/90 border border-outline text-primary font-mono text-label-md">
+              <span class="material-symbols-outlined text-[14px] text-secondary" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-md">INDUSTRIAL GRADE • REV 4.2 HARDWARE</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-on-surface tracking-tight text-balance">
+              BUILD THE NEXT MACHINE
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Precision-grade microcontrollers, solid-state LiDAR, and brushless actuators engineered for autonomous robotics, university labs, and rapid mechatronic prototyping.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#catalog" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shadow-[0_0_24px_rgba(0,240,255,0.32)]">
+                <span data-design-text-token="label-lg">Explore Components</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <button id="watch-3d-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-surface-container/80 backdrop-blur-md border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">view_in_ar</span>
+                <span data-design-text-token="label-lg">Watch 3D Preview</span>
+              </button>
+            </div>
+
+            <!-- Compact Hardware Trust Metrics -->
+            <div class="grid grid-cols-3 gap-gutter-lg pt-gutter-md border-t border-outline-variant w-full max-w-lg">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">1,400+</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Verified Parts</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">24h</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">CAD &amp; Dispatch</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">99.8%</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Spec Accuracy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Floating 3D Showcase Frame -->
+          <div class="lg:col-span-6 perspective-stage">
+            <div id="hero-3d-frame" class="relative rounded-lg bg-surface-container/75 backdrop-blur-md border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_28px_60px_rgba(0,0,0,0.75)] p-gutter-lg overflow-hidden">
+
+              <!-- Subtle orbital ring accents -->
+              <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(0,240,255,0.14),transparent_62%)]"></div>
+
+              <!-- Top Telemetry Bar -->
+              <div class="relative z-10 flex items-center justify-between gap-gutter-sm mb-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-2.5 py-1 rounded-sm bg-surface-container-high border border-outline font-mono text-label-md text-primary">ESP32-S3 + SERVO-25KG</span>
+                </div>
+                <button id="rotate-360-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high border border-primary/50 text-on-surface font-mono text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-state-change shadow-[0_0_14px_rgba(0,240,255,0.2)]">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">360</span>
+                  <span data-design-text-token="label-md">360° Inspect</span>
+                </button>
+              </div>
+
+              <!-- 3D Hardware Render -->
+              <div class="relative flex items-center justify-center py-4">
+                <img id="hero-3d-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDS6oQ1_uIugsOWAhRSK3BAw_rcseDDDxn0mAcZ7q84TTOXEBKh4ZgpJPaIuhsr84Z7HR-XNGVeQ6x8iGNNyz7Q6QmKZ1JTT2j2YVlVFFUL9IJzMtMFzzhfLCZwZYyVSxXMf47Kl6uh_xsR-ICrB6O1RcQhuZEqnapbCvleFb7qrKcJXuty2TXjBQW0i7cZQRuhGLvm8HH1UlCOhl1JccVPVkMsmgozilZezRh2F5Fcbszrf955QKlQ3LY" alt="ESP32-S3 microcontroller and high-torque CNC robotic servo assembly" class="w-full max-h-[360px] object-contain rounded-md hero-float drop-shadow-[0_24px_36px_rgba(0,0,0,0.85)] transition-transform duration-card-tilt ease-card-tilt" data-stitch-original-src="bf545609a5b4f08a===../../images/hero_esp32_servo.jpg">
+
+                <!-- Spec Callout Pin 1: Top Left -->
+                <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container/95 backdrop-blur-md border border-primary/60 text-on-surface font-mono text-label-md shadow-[0_0_18px_rgba(0,240,255,0.22)] absolute top-6 left-2">
+                  <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">memory</span>
+                  <span data-design-text-token="label-md">Dual-Core 240MHz</span>
+                </div>
+
+                <!-- Spec Callout Pin 2: Middle Right -->
+                <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container/95 backdrop-blur-md border border-secondary/60 text-on-surface font-mono text-label-md shadow-[0_0_18px_rgba(255,59,48,0.2)] absolute top-1/2 -translate-y-1/2 right-2">
+                  <span class="material-symbols-outlined text-[14px] text-secondary" aria-hidden="true">shield</span>
+                  <span data-design-text-token="label-md">IP67 Sealed</span>
+                </div>
+
+                <!-- Spec Callout Pin 3: Bottom Left -->
+                <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container/95 backdrop-blur-md border border-primary/60 text-on-surface font-mono text-label-md shadow-[0_0_18px_rgba(0,240,255,0.22)] absolute bottom-4 left-4">
+                  <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">architecture</span>
+                  <span data-design-text-token="label-md">0.02° Precision</span>
+                </div>
+              </div>
+
+              <!-- Interactive Rotation Angle Scrubber -->
+              <div class="relative z-10 mt-gutter-md pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+                <span data-design-text-token="label-md" class="font-mono text-label-md text-on-surface-variant shrink-0">ORBIT ANGLE</span>
+                <input id="hero-angle-slider" type="range" min="-25" max="25" value="0" aria-label="Rotate 3D hardware showcase" class="w-full accent-primary cursor-pointer">
+                <span id="hero-angle-readout" class="font-mono text-label-md text-primary tabular-nums w-12 text-right">0°</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. CATEGORY BENTO GRID -->
+      <section class="max-w-[1360px] mx-auto px-gutter-lg py-12">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Hardware Subsystems</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Select a subsystem to filter compatible components and datasheets.</p>
+          </div>
+          <button id="reset-category-btn" type="button" class="px-3 py-1.5 rounded-sm bg-surface-container border border-outline text-primary font-mono text-label-md hover:border-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Show All Parts</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+
+          <!-- Bento Card 1: Microcontrollers -->
+          <button type="button" data-category-filter="microcontrollers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bento-tilt text-left h-full p-gutter-lg rounded-md bg-surface-container/80 backdrop-blur-md border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between gap-gutter-md hover:border-primary/80 hover:shadow-[0_0_24px_rgba(0,240,255,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-11 h-11 rounded bg-primary-container border border-primary/40 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">developer_board</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-primary">42 SKUs</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Microcontrollers</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Arduino UNO, ESP32-S3, STM32F4</p>
+            </div>
+          </button>
+
+          <!-- Bento Card 2: Sensors & Vision -->
+          <button type="button" data-category-filter="sensors" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bento-tilt text-left h-full p-gutter-lg rounded-md bg-surface-container/80 backdrop-blur-md border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between gap-gutter-md hover:border-primary/80 hover:shadow-[0_0_24px_rgba(0,240,255,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-11 h-11 rounded bg-primary-container border border-primary/40 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">sensors</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-primary">36 SKUs</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Sensors &amp; Vision</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">IR, LiDAR, Ultrasonic, Piezo</p>
+            </div>
+          </button>
+
+          <!-- Bento Card 3: Actuators & Servos -->
+          <button type="button" data-category-filter="actuators" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bento-tilt text-left h-full p-gutter-lg rounded-md bg-surface-container/80 backdrop-blur-md border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between gap-gutter-md hover:border-secondary/80 hover:shadow-[0_0_24px_rgba(255,59,48,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-11 h-11 rounded bg-secondary-container border border-secondary/40 flex items-center justify-center">
+                <span class="material-symbols-outlined text-secondary text-[24px]" aria-hidden="true">settings_motion_mode</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-secondary">28 SKUs</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Actuators &amp; Servos</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">25kg Servos, Brushless, Stepper</p>
+            </div>
+          </button>
+
+          <!-- Bento Card 4: Power & Displays -->
+          <button type="button" data-category-filter="power" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bento-tilt text-left h-full p-gutter-lg rounded-md bg-surface-container/80 backdrop-blur-md border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col justify-between gap-gutter-md hover:border-primary/80 hover:shadow-[0_0_24px_rgba(0,240,255,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-11 h-11 rounded bg-primary-container border border-primary/40 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-[24px]" aria-hidden="true">battery_charging_full</span>
+              </div>
+              <span data-design-text-token="label-md" class="font-mono text-label-md text-primary">31 SKUs</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Power &amp; Displays</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">I2C LCDs, LED Strips, LiPo Packs</p>
+            </div>
+          </button>
+
+        </div>
+      </section>
+
+      <!-- 4. FEATURED COMPONENTS (PRODUCT GRID) -->
+      <section id="catalog" class="max-w-[1360px] mx-auto px-gutter-lg py-12">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Featured Components</h2>
+            <p id="catalog-status-text" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Showing 6 verified hardware modules ready for same-day dispatch.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-mono text-label-md text-on-surface-variant">SORT:</span>
+            <span class="px-3 py-1.5 rounded-sm bg-surface-container border border-outline font-mono text-label-md text-on-surface">Engineering Popularity</span>
+          </div>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <!-- Product 1: ESP32-WROOM-32 Dev Board -->
+          <article data-product-card data-category="microcontrollers" data-title="ESP32-WROOM-32 Dev Board" data-price="271" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bento-tilt h-full p-gutter-lg rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_40px_rgba(0,0,0,0.55)] flex flex-col justify-between gap-gutter-md hover:border-primary/70 transition-colors duration-state-change group">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+                <div class="flex items-center gap-1 text-primary font-mono text-label-md tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span data-design-text-token="label-md">4.9</span>
+                </div>
+              </div>
+
+              <div class="relative rounded bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-center overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDY3gG08TCOyafFdShz-DMORiG1Usl_KwGAZZlKR1PDHLDBQq5GXT3vFe2PYrvNKiWeiduw7IcZzBXx6eT0cK1VnmvjYApLDAjVSHhdJJDqQNF36MxhnwKLsxKPbhJmeVtIuwrQVIYpMjYA-KBoZ8ufQpTqD80oKScZ_FuIl89nBnK1o0Ed9LhncsDaSTiJXTI7F_u9vZBk7GTSZAMDWoG8LRoaVbU5_tCydE1MEIexuUoZ-6Lr8tW6cgk" alt="ESP32-WROOM-32 Dev Board" class="w-full h-44 object-contain drop-shadow-[0_16px_24px_rgba(0,0,0,0.8)] group-hover:scale-105 transition-transform duration-card-tilt ease-card-tilt" data-stitch-original-src="23595936eac6d8f2===../../images/prod_esp32_wroom.jpg">
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">ESP32-WROOM-32 Dev Board</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Dual-core 240MHz WiFi + Bluetooth LE MCU with USB-C.</p>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">3.3V Logic</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">WiFi / UART</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">12g</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">₹271</span>
+              <button type="button" data-quick-add class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-surface-container-high border border-outline text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Quick Add +</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 2: Arduino UNO R4 WiFi -->
+          <article data-product-card data-category="microcontrollers" data-title="Arduino UNO R4 WiFi" data-price="2360" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bento-tilt h-full p-gutter-lg rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_40px_rgba(0,0,0,0.55)] flex flex-col justify-between gap-gutter-md hover:border-primary/70 transition-colors duration-state-change group">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+                <div class="flex items-center gap-1 text-primary font-mono text-label-md tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span data-design-text-token="label-md">4.9</span>
+                </div>
+              </div>
+
+              <div class="relative rounded bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-center overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1WIAn73Z_gaUzanlPDlyC2PofWivLGNQbSwXihU72vLQSgDfrDnGFgpJDVeA4azMtzoT5oD-TXGeh24Fi7xiwYo5ycuGsoqUOSXEj5UCr_P_OphWF2D346m4E0QPl_SMRB0wbxG7UGQ_rRUdzjVS5ueRcBoQu-G1GHrSINw6EnpPsIFrJVyWahnScQY2E9cOY5eL8DleORnGznoFFTSoQ9P13oZpNTgoFo0UgzOoXogYvBdvotBcSdynAHeQ" alt="Arduino UNO R4 WiFi" class="w-full h-44 object-contain drop-shadow-[0_16px_24px_rgba(0,0,0,0.8)] group-hover:scale-105 transition-transform duration-card-tilt ease-card-tilt" data-stitch-original-src="2f858f5c2c4b7a77===../../images/prod_arduino_uno_r4.jpg">
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Arduino UNO R4 WiFi</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">32-bit Renesas RA4M1 MCU with onboard 12x8 LED matrix.</p>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">5V / 24V In</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">Qwiic / CAN</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">25g</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">₹2,360</span>
+              <button type="button" data-quick-add class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-surface-container-high border border-outline text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Quick Add +</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 3: High-Torque 25kg Servo -->
+          <article data-product-card data-category="actuators" data-title="High-Torque 25kg Servo" data-price="939" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-surface-container/80 backdrop-blur-md border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_40px_rgba(0,0,0,0.55)] flex flex-col justify-between gap-gutter-md hover:border-secondary/70 transition-colors duration-state-change group">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+                <div class="flex items-center gap-1 text-primary font-mono text-label-md tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span data-design-text-token="label-md">4.8</span>
+                </div>
+              </div>
+
+              <div class="relative rounded bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-center overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAqtdJtS7yRjr9meW6sRQbC6aJvL9J0abYQQiGf2KStEdvVQE6iM_wXA3QkchTsyzdGwtLqODfYMycHR2bCLIJqWG65naKzRyKRfFeb-m_j8a9uKpOekpnunpJhhnBVMWcc8wXafan5UyxtOZKNWzRQv_3Doe9Ck1_Pb3svcW6U5ASImVWE4sRL2uWuBmtBNIt1P2bQJTVqHE-RnfURezlWFM7A_1NW0Be2q8Yt3Mi42_wsNJ-6mtM" alt="High-Torque 25kg Servo" class="w-full h-44 object-contain drop-shadow-[0_16px_24px_rgba(0,0,0,0.8)] group-hover:scale-105 transition-transform duration-card-tilt ease-card-tilt" data-stitch-original-src="4654e2a935d8a67a===../../images/prod_servo_25kg.jpg">
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">High-Torque 25kg Servo</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">CNC aluminum brushless actuator with steel gear train.</p>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">6.0–8.4V</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">PWM / 270°</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">64g</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">₹939</span>
+              <button type="button" data-quick-add class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-surface-container-high border border-outline text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Quick Add +</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 4: 35mm Piezoelectric Disc Pack (5x) -->
+          <article data-product-card data-category="sensors" data-title="35mm Piezoelectric Disc Pack (5x)" data-price="145" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bento-tilt h-full p-gutter-lg rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_40px_rgba(0,0,0,0.55)] flex flex-col justify-between gap-gutter-md hover:border-primary/70 transition-colors duration-state-change group">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+                <div class="flex items-center gap-1 text-primary font-mono text-label-md tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span data-design-text-token="label-md">4.7</span>
+                </div>
+              </div>
+
+              <div class="relative rounded bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-center overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzBOFEC_yFsUgFbgSvn8pJLFugE9OKXd_IyvqRBQXx0CR1ik7_X4hrzXamTtc6QrH4usp9a4NNZ-4B-3OBLfkFWoMEeCLAjdfJSlZbTfKu4eA-ZhX2r10sbbxsys8DyW-XJTKxFJOWbYsXjNBsSYV8pBadt2FBOr9k2juXukz-fBMrdfxR1YwZniRFEl1RsMJxZ38DeVXSdT4KDt_Dq3-uUMC0HS0Gy_o6Ii6itqqtcegsNwVr1eyypA" alt="35mm Piezoelectric Disc Pack (5x)" class="w-full h-44 object-contain drop-shadow-[0_16px_24px_rgba(0,0,0,0.8)] group-hover:scale-105 transition-transform duration-card-tilt ease-card-tilt" data-stitch-original-src="baf8aa049f767d88===../../images/prod_piezo_pack.jpg">
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">35mm Piezoelectric Disc Pack (5x)</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">High-sensitivity acoustic &amp; impact transducers with pre-soldered leads.</p>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">0–15V Peak</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">Analog ADC</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">18g</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">₹145</span>
+              <button type="button" data-quick-add class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-surface-container-high border border-outline text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Quick Add +</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 5: I2C 16x2 Backlit LCD Module -->
+          <article data-product-card data-category="power" data-title="I2C 16x2 Backlit LCD Module" data-price="199" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bento-tilt h-full p-gutter-lg rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_40px_rgba(0,0,0,0.55)] flex flex-col justify-between gap-gutter-md hover:border-primary/70 transition-colors duration-state-change group">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+                <div class="flex items-center gap-1 text-primary font-mono text-label-md tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span data-design-text-token="label-md">4.8</span>
+                </div>
+              </div>
+
+              <div class="relative rounded bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-center overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIA-dLsLBlBl6Sh5HYYNBkdLO_Lydvh1DnjIgIDa_UitNNhwJnODzHLdWbnM8ouK0VfWptw-6ZDRcMwJfwGL2ZMDhyffcsR8NqODSH9SE9YphZK6weX5y6eGy04EKVM_axA7luNUxzQdOHBDaSnyoPCKBmS1hwpM3nFcsagKTGhGWthmAVtrSRGhpixWPoj82rm877kvqR3Xr4wGL60zjflrRV46VxfI-td1MXGGALe3cV6gubFQ" alt="I2C 16x2 Backlit LCD Module" class="w-full h-44 object-contain drop-shadow-[0_16px_24px_rgba(0,0,0,0.8)] group-hover:scale-105 transition-transform duration-card-tilt ease-card-tilt" data-stitch-original-src="ce5d41f61ff5d36d===../../images/prod_lcd_16x2.jpg">
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">I2C 16x2 Backlit LCD Module</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">High-contrast cyan character display with PCF8574 I2C backpack.</p>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">5.0V DC</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">I2C (0x27)</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">32g</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">₹199</span>
+              <button type="button" data-quick-add class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-surface-container-high border border-outline text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Quick Add +</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Product 6: Infrared Obstacle Sensor Array -->
+          <article data-product-card data-category="sensors" data-title="Infrared Obstacle Sensor Array" data-price="319" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bento-tilt h-full p-gutter-lg rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_40px_rgba(0,0,0,0.55)] flex flex-col justify-between gap-gutter-md hover:border-primary/70 transition-colors duration-state-change group">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+                <div class="flex items-center gap-1 text-primary font-mono text-label-md tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span data-design-text-token="label-md">4.9</span>
+                </div>
+              </div>
+
+              <div class="relative rounded bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-center overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCit37nvKADz-IyLp1LkSbN4OFA0I9J7TbntRjfppJilKc1NCqfXBeklRtmbjtCOLHTpshmIoSGw-5ZcUfZgNmq0_CJyQ4dO-CtRlNitb8Bz8YsLZjLLRjqBKDrLXiOvXkXA5fVL5eYIePnse6uWBzQlSGQVyj25Pn8SVaRDcCC8U_x-epm6RyuJceTempd31u2Bu_p1SYgygB6GcWT2AtvrblvnAdAXjT73wmZDoVOWOSuE7DkA" alt="Infrared Obstacle Sensor Array" class="w-full h-44 object-contain drop-shadow-[0_16px_24px_rgba(0,0,0,0.8)] group-hover:scale-105 transition-transform duration-card-tilt ease-card-tilt" data-stitch-original-src="e28f1ece30670a5f===../../images/prod_ir_array.jpg">
+              </div>
+
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Infrared Obstacle Sensor Array</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">8-channel high-speed IR reflectance &amp; proximity array with status LEDs.</p>
+              </header>
+
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">3.3–5.0V</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">Digital 8-Ch</span>
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">14g</span>
+              </div>
+            </div>
+
+            <footer class="flex items-center justify-between pt-gutter-md border-t border-outline-variant">
+              <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">₹319</span>
+              <button type="button" data-quick-add class="inline-flex items-center gap-1.5 px-gutter-md py-2 rounded bg-surface-container-high border border-outline text-primary font-label text-label-lg hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Quick Add +</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 5. INTERACTIVE BUILD SPEC / ANIMATION STRIP -->
+      <section class="py-12 flex flex-col gap-gutter-xl">
+        <!-- Horizontal Marquee Banner -->
+        <div class="w-full border-y border-outline bg-surface-container-low/90 py-3.5 overflow-hidden">
+          <div class="marquee-track">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tracking-widest px-8">SPI • I2C • UART • PWM • CAN BUS • ROS2 READY • RS485 • ETHERCAT</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tracking-widest px-8">SPI • I2C • UART • PWM • CAN BUS • ROS2 READY • RS485 • ETHERCAT</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tracking-widest px-8">SPI • I2C • UART • PWM • CAN BUS • ROS2 READY • RS485 • ETHERCAT</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tracking-widest px-8">SPI • I2C • UART • PWM • CAN BUS • ROS2 READY • RS485 • ETHERCAT</span>
+          </div>
+        </div>
+
+        <!-- Glowing 3-Step Feature Band -->
+        <div class="max-w-[1360px] mx-auto px-gutter-lg w-full">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-surface-container/80 backdrop-blur-md border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col gap-gutter-sm hover:border-primary/60 transition-colors duration-state-change">
+              <div class="w-10 h-10 rounded bg-primary-container border border-primary/40 flex items-center justify-center mb-gutter-xs">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">view_in_ar</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">3D Inspect Every Part</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Verify mounting hole patterns, connector clearances, and pinouts in real time before ordering.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-surface-container/80 backdrop-blur-md border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col gap-gutter-sm hover:border-primary/60 transition-colors duration-state-change">
+              <div class="w-10 h-10 rounded bg-primary-container border border-primary/40 flex items-center justify-center mb-gutter-xs">
+                <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">description</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Instant Datasheet Access</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Every SKU ships with verified schematics, STEP files, and Arduino/ROS2 starter libraries.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full p-gutter-lg rounded-md bg-surface-container/80 backdrop-blur-md border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col gap-gutter-sm hover:border-secondary/60 transition-colors duration-state-change">
+              <div class="w-10 h-10 rounded bg-secondary-container border border-secondary/40 flex items-center justify-center mb-gutter-xs">
+                <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">local_shipping</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Same-Day Dispatch</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Orders placed before 16:00 UTC ship same day in ESD-safe industrial packaging.</p>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. MINIMAL DARK FOOTER -->
+    <footer class="border-t border-outline bg-surface-container-low/95">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg py-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">precision_manufacturing</span>
+            <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface">ROBOCORE</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Precision robotics hardware &amp; embedded telemetry.</p>
+        </div>
+
+        <!-- Newsletter Signup -->
+        <form id="newsletter-form" class="flex flex-wrap items-center gap-gutter-sm w-full lg:w-auto">
+          <input type="email" required aria-label="Engineering dispatch email" placeholder="engineer@robocore.io" class="w-full sm:w-64 bg-surface-container border border-outline rounded px-3.5 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:brightness-110 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Subscribe</span>
+          </button>
+        </form>
+
+        <!-- Datasheet Docs & Social Icons -->
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#catalog" class="inline-flex items-center gap-1.5 font-mono text-label-md text-primary hover:underline">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-md">Datasheet Docs</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="#top" aria-label="ROBOCORE GitHub" class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            </a>
+            <a href="#top" aria-label="ROBOCORE Hardware Forum" class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+    <!-- Interactive Cart Slide-Over Drawer (Hidden by default) -->
+    <aside id="cart-drawer" hidden aria-label="Shopping Cart" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-surface-container/95 backdrop-blur-xl border-l border-outline shadow-[0_0_48px_rgba(0,0,0,0.85)] p-gutter-lg flex flex-col justify-between">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Hardware Cart</h2>
+          <button id="cart-close-btn" type="button" aria-label="Close cart" class="w-9 h-9 rounded bg-surface-container-high border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <ul id="cart-items-list" class="flex flex-col gap-gutter-md">
+          <li class="flex items-center justify-between p-3 rounded bg-surface-container-low border border-outline-variant">
+            <div>
+              <p class="font-title text-title-md text-on-surface">ESP32-WROOM-32 Dev Board</p>
+              <span class="font-mono text-label-md text-on-surface-variant">Qty: 1</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums">₹271</span>
+          </li>
+          <li class="flex items-center justify-between p-3 rounded bg-surface-container-low border border-outline-variant">
+            <div>
+              <p class="font-title text-title-md text-on-surface">High-Torque 25kg Servo</p>
+              <span class="font-mono text-label-md text-on-surface-variant">Qty: 1</span>
+            </div>
+            <span class="font-mono text-mono-md text-primary tabular-nums">₹939</span>
+          </li>
+        </ul>
+      </div>
+      <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-lg text-on-surface-variant">Subtotal</span>
+          <span id="cart-subtotal" class="font-mono text-mono-lg text-primary tabular-nums">₹1,210</span>
+        </div>
+        <button type="button" id="checkout-btn" class="w-full py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:brightness-110 transition-transform active:scale-[0.98]">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('live-search-input');
+      const productCards = Array.from(document.querySelectorAll('[data-product-card]'));
+      const statusText = document.getElementById('catalog-status-text');
+      const categoryBtns = Array.from(document.querySelectorAll('[data-category-filter]'));
+      const navFilters = Array.from(document.querySelectorAll('[data-filter-nav]'));
+      const resetCategoryBtn = document.getElementById('reset-category-btn');
+
+      let activeCategory = 'all';
+
+      function filterProducts() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        productCards.forEach((card) => {
+          const title = (card.getAttribute('data-title') || '').toLowerCase();
+          const cat = card.getAttribute('data-category') || '';
+          const matchesQuery = !query || title.includes(query) || cat.includes(query);
+          const matchesCat = activeCategory === 'all' || cat === activeCategory;
+          const show = matchesQuery && matchesCat;
+          card.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        if (statusText) {
+          statusText.textContent = `Showing ${visibleCount} verified hardware module${visibleCount === 1 ? '' : 's'} ready for same-day dispatch.`;
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterProducts);
+      }
+
+      categoryBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-category-filter') || 'all';
+          filterProducts();
+          document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      navFilters.forEach((link) => {
+        link.addEventListener('click', () => {
+          activeCategory = link.getAttribute('data-filter-nav') || 'all';
+          filterProducts();
+        });
+      });
+
+      if (resetCategoryBtn) {
+        resetCategoryBtn.addEventListener('click', () => {
+          activeCategory = 'all';
+          if (searchInput) searchInput.value = '';
+          filterProducts();
+        });
+      }
+
+      // Hero 3D Angle Slider & 360 Inspect Toggle
+      const angleSlider = document.getElementById('hero-angle-slider');
+      const angleReadout = document.getElementById('hero-angle-readout');
+      const heroImg = document.getElementById('hero-3d-img');
+      const rotateBtn = document.getElementById('rotate-360-btn');
+      const watch3dBtn = document.getElementById('watch-3d-btn');
+
+      if (angleSlider && heroImg && angleReadout) {
+        angleSlider.addEventListener('input', () => {
+          const deg = Number(angleSlider.value);
+          angleReadout.textContent = `${deg}°`;
+          heroImg.style.transform = `perspective(900px) rotateY(${deg}deg)`;
+        });
+      }
+
+      function toggleInspect() {
+        if (!rotateBtn || !heroImg) return;
+        const pressed = rotateBtn.getAttribute('aria-pressed') === 'true';
+        rotateBtn.setAttribute('aria-pressed', String(!pressed));
+        heroImg.classList.toggle('scale-105', !pressed);
+      }
+      if (rotateBtn) rotateBtn.addEventListener('click', toggleInspect);
+      if (watch3dBtn) watch3dBtn.addEventListener('click', toggleInspect);
+
+      // Cart Drawer & Quick Add
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartToggleBtn = document.getElementById('cart-toggle-btn');
+      const cartCloseBtn = document.getElementById('cart-close-btn');
+      const cartCountBadge = document.getElementById('cart-count-badge');
+      const cartList = document.getElementById('cart-items-list');
+      const cartSubtotal = document.getElementById('cart-subtotal');
+      let cartCount = 2;
+      let subtotal = 1210;
+
+      if (cartToggleBtn && cartDrawer) {
+        cartToggleBtn.addEventListener('click', () => { cartDrawer.hidden = false; });
+      }
+      if (cartCloseBtn && cartDrawer) {
+        cartCloseBtn.addEventListener('click', () => { cartDrawer.hidden = true; });
+      }
+
+      document.querySelectorAll('[data-quick-add]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('[data-product-card]');
+          if (!card) return;
+          const title = card.getAttribute('data-title') || 'Component';
+          const price = parseFloat(card.getAttribute('data-price') || '0');
+          cartCount += 1;
+          subtotal += price;
+          if (cartCountBadge) cartCountBadge.textContent = String(cartCount);
+          if (cartSubtotal) cartSubtotal.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+          if (cartList) {
+            const li = document.createElement('li');
+            li.className = 'flex items-center justify-between p-3 rounded bg-surface-container-low border border-outline-variant';
+            li.innerHTML = `<div><p class="font-title text-title-md text-on-surface">${title}</p><span class="font-mono text-label-md text-on-surface-variant">Qty: 1</span></div><span class="font-mono text-mono-md text-primary tabular-nums">₹${price.toLocaleString('en-IN')}</span>`;
+            cartList.appendChild(li);
+          }
+          const span = btn.querySelector('span');
+          if (span) {
+            span.textContent = 'Added ✓';
+            setTimeout(() => { span.textContent = 'Quick Add +'; }, 900);
+          }
+        });
+      });
+
+      // Wishlist toggle
+      const wishlistBtn = document.getElementById('wishlist-btn');
+      const wishlistBadge = document.getElementById('wishlist-badge');
+      let wishCount = 0;
+      if (wishlistBtn && wishlistBadge) {
+        wishlistBtn.addEventListener('click', () => {
+          wishCount = wishCount === 0 ? 1 : 0;
+          wishlistBadge.textContent = String(wishCount);
+          wishlistBadge.hidden = wishCount === 0;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32-WROOM-32 Dev Board — ROBOCORE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f88616917c4ec16===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#07090E',
+        'electric-cyan': '#00F0FF',
+        'crimson-laser': '#FF3B30',
+        'primary': '#00F0FF',
+        'on-primary': '#002022',
+        'primary-container': '#00363A',
+        'on-primary-container': '#7DF4FF',
+        'secondary': '#FF3B30',
+        'on-secondary': '#212121',
+        'secondary-container': '#410001',
+        'on-secondary-container': '#FFDAD5',
+        'surface': '#07090E',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#0D111A',
+        'surface-container': '#111622',
+        'surface-container-high': '#1B2233',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#263147',
+        'outline-variant': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'error': '#FF3B30',
+        'on-error': '#212121',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .wireframe-overlay {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.25) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .perspective-stage {
+      perspective: 1000px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen relative flex flex-col bg-surface cyber-grid-bg overflow-x-hidden">
+
+    <!-- 1. STICKY GLASS NAVBAR (Shared Shell) -->
+    <header class="sticky top-0 z-50 w-full bg-surface/80 backdrop-blur-xl border-b border-outline shadow-[inset_0_-1px_0_rgba(255,255,255,0.04)]">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+
+        <a href="../robocore-storefront/RobocoreStorefront.html" class="flex items-center gap-gutter-sm shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <div class="w-9 h-9 rounded bg-primary-container border border-primary/50 flex items-center justify-center shadow-[0_0_14px_rgba(0,240,255,0.22)]">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">precision_manufacturing</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-wider text-on-surface group-hover:text-primary transition-colors duration-state-change">ROBOCORE</span>
+        </a>
+
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex-1 max-w-md hidden md:flex items-center bg-surface-container/90 border border-outline rounded focus-within:border-primary focus-within:shadow-[0_0_16px_rgba(0,240,255,0.18)] transition-colors duration-state-change">
+          <input type="search" aria-label="Search robotics components" placeholder="Search Arduino, ESP32, LiDAR, servos..." class="w-full bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant font-body text-body-md py-2 pl-3.5 pr-10 focus:ring-0">
+          <button type="submit" aria-label="Submit search" class="absolute right-2.5 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </button>
+        </form>
+
+        <nav aria-label="Primary categories" class="hidden xl:flex items-center gap-gutter-lg">
+          <a href="../robocore-storefront/RobocoreStorefront.html#catalog" class="font-label text-label-lg text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Microcontrollers</span>
+          </a>
+          <a href="../robocore-storefront/RobocoreStorefront.html#catalog" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Sensors</span>
+          </a>
+          <a href="../robocore-storefront/RobocoreStorefront.html#catalog" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Motors &amp; Actuators</span>
+          </a>
+          <a href="../robocore-storefront/RobocoreStorefront.html#catalog" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg">Chassis &amp; Kits</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Wishlist" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container border border-outline text-on-surface transition-colors duration-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+          </button>
+
+          <button id="cart-toggle-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Open shopping cart" class="inline-flex items-center gap-gutter-sm px-gutter-md h-10 rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg transition-colors duration-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">shopping_cart</span>
+            <span data-design-text-token="label-lg">Cart</span>
+            <span id="cart-count-badge" class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-mono text-label-md tabular-nums">2</span>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 max-w-[1360px] w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm font-mono text-label-md text-on-surface-variant">
+        <a href="../robocore-storefront/RobocoreStorefront.html" class="hover:text-primary transition-colors">Storefront</a>
+        <span aria-hidden="true">/</span>
+        <a href="../robocore-storefront/RobocoreStorefront.html#catalog" class="hover:text-primary transition-colors">Microcontrollers</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-on-surface">ESP32-WROOM-32 Dev Board</span>
+      </nav>
+
+      <!-- Main Split Product Showcase -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Large Interactive 3D Model Viewer Box -->
+        <div class="lg:col-span-7 perspective-stage flex flex-col gap-gutter-md">
+          <div class="relative rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_28px_60px_rgba(0,0,0,0.75)] p-gutter-lg overflow-hidden">
+
+            <!-- Viewer Top Controls: Orbit / Zoom / Wireframe -->
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-primary">3D CAD VIEWPORT</span>
+                <span class="px-2.5 py-1 rounded-full bg-secondary-container border border-secondary/40 font-mono text-label-md text-on-secondary-container">REV 3.1</span>
+              </div>
+
+              <div class="flex items-center gap-gutter-xs">
+                <button id="viewer-orbit-btn" type="button" aria-label="Toggle 360 orbit" aria-pressed="true" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary-container border border-primary/50 text-on-primary-container font-mono text-label-md hover:brightness-110 transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">360</span>
+                  <span>Orbit</span>
+                </button>
+                <button id="viewer-zoom-btn" type="button" aria-label="Toggle zoom" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md hover:border-primary hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span>
+                  <span>Zoom</span>
+                </button>
+                <button id="viewer-wireframe-btn" type="button" aria-label="Toggle wireframe grid" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md hover:border-primary hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">grid_on</span>
+                  <span>Wireframe</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3D Model Stage -->
+            <div class="relative rounded bg-surface-container-low border border-outline-variant p-gutter-xl flex items-center justify-center min-h-[400px] overflow-hidden">
+              <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,240,255,0.12),transparent_65%)]"></div>
+              <div id="wireframe-layer" hidden aria-hidden="true" class="pointer-events-none absolute inset-0 wireframe-overlay z-10"></div>
+
+              <img id="viewer-3d-img" src="https://lh3.googleusercontent.com/aida/ALJJyrDY3gG08TCOyafFdShz-DMORiG1Usl_KwGAZZlKR1PDHLDBQq5GXT3vFe2PYrvNKiWeiduw7IcZzBXx6eT0cK1VnmvjYApLDAjVSHhdJJDqQNF36MxhnwKLsxKPbhJmeVtIuwrQVIYpMjYA-KBoZ8ufQpTqD80oKScZ_FuIl89nBnK1o0Ed9LhncsDaSTiJXTI7F_u9vZBk7GTSZAMDWoG8LRoaVbU5_tCydE1MEIexuUoZ-6Lr8tW6cgk" alt="ESP32-WROOM-32 Dev Board 3D render" class="w-full max-h-[340px] object-contain drop-shadow-[0_28px_42px_rgba(0,0,0,0.88)] transition-transform duration-card-tilt ease-card-tilt" data-stitch-original-src="23595936eac6d8f2===../../images/prod_esp32_wroom.jpg">
+            </div>
+
+            <!-- Bottom Orbit Scrubber -->
+            <div class="relative z-10 mt-gutter-md pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+              <span class="font-mono text-label-md text-on-surface-variant shrink-0">AXIS YAW</span>
+              <input id="viewer-yaw-slider" type="range" min="-30" max="30" value="0" aria-label="Rotate ESP32 3D model" class="w-full accent-primary cursor-pointer">
+              <span id="viewer-yaw-readout" class="font-mono text-label-md text-primary tabular-nums w-12 text-right">0°</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right: Product Info, Specs & Glowing Add to Cart -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <div class="p-gutter-lg rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] flex flex-col gap-gutter-md">
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-label-md text-on-surface-variant">SKU: RC-MCU-ESP32W</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock • 142 Units</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface tracking-tight">ESP32-WROOM-32 Dev Board</h1>
+              <div class="flex items-center gap-gutter-sm">
+                <div class="flex items-center gap-1 text-primary font-mono text-label-md tabular-nums">
+                  <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                  <span>4.9</span>
+                </div>
+                <span class="font-body text-body-md text-on-surface-variant">(128 verified engineering reviews)</span>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Dual-core Tensilica Xtensa LX6 microcontroller running up to 240MHz with integrated 2.4GHz WiFi, Bluetooth LE 4.2/5.0, CP2102 USB-C bridge, and 38 exposed GPIO pins.
+            </p>
+
+            <!-- Spec Pills -->
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">3.3V Logic</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">240MHz Dual-Core</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">4MB Flash</span>
+              <span class="px-3 py-1 rounded-full bg-surface-container-high border border-outline text-on-surface-variant font-mono text-label-md">USB-C</span>
+            </div>
+
+            <!-- Price -->
+            <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="display-lg" class="font-mono text-display-lg text-primary tabular-nums">₹271</span>
+              <span class="font-mono text-label-md text-on-surface-variant">Bulk 10+: ₹245 / unit</span>
+            </div>
+
+            <!-- Quantity Selector + Glowing Add to Cart -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <div class="inline-flex items-center rounded bg-surface-container-high border border-outline h-12">
+                <button id="qty-dec" type="button" aria-label="Decrease quantity" class="w-10 h-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                </button>
+                <span id="qty-value" class="w-10 text-center font-mono text-mono-md text-on-surface tabular-nums">1</span>
+                <button id="qty-inc" type="button" aria-label="Increase quantity" class="w-10 h-full flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <button id="pdp-add-to-cart" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 h-12 px-gutter-lg rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-[0_0_24px_rgba(0,240,255,0.35)] hover:brightness-110 active:scale-[0.98] transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_shopping_cart</span>
+                <span data-design-text-token="label-lg">Add to Cart</span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Tabs: Technical Specifications Table & Pinout Diagram -->
+      <section class="rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <div role="tablist" aria-label="Product technical documentation" class="flex flex-wrap items-center gap-gutter-sm border-b border-outline-variant pb-gutter-md">
+          <button id="tab-btn-specs" role="tab" aria-selected="true" aria-controls="panel-specs" type="button" class="px-gutter-md py-2 rounded bg-primary-container border border-primary/50 text-on-primary-container font-label text-label-lg transition-colors">
+            Technical Specifications
+          </button>
+          <button id="tab-btn-pinout" role="tab" aria-selected="false" aria-controls="panel-pinout" type="button" class="px-gutter-md py-2 rounded bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-lg hover:text-primary transition-colors">
+            Pinout Diagram
+          </button>
+        </div>
+
+        <!-- Tab Panel 1: Technical Specifications Table -->
+        <div id="panel-specs" role="tabpanel" aria-labelledby="tab-btn-specs" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline text-on-surface-variant font-mono text-label-md">
+                <th class="py-3 pr-gutter-lg">PARAMETER</th>
+                <th class="py-3 pr-gutter-lg">SPECIFICATION</th>
+                <th class="py-3">NOTES / TOLERANCE</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant font-body text-body-md">
+              <tr>
+                <td class="py-3.5 pr-gutter-lg text-on-surface-variant">Microcontroller</td>
+                <td class="py-3.5 pr-gutter-lg font-mono text-mono-md text-on-surface">ESP32-WROOM-32 (Xtensa LX6)</td>
+                <td class="py-3.5 text-on-surface-variant">Dual-core 32-bit @ 240MHz</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-gutter-lg text-on-surface-variant">Memory</td>
+                <td class="py-3.5 pr-gutter-lg font-mono text-mono-md text-on-surface">4MB SPI Flash / 520KB SRAM</td>
+                <td class="py-3.5 text-on-surface-variant">448KB ROM for boot &amp; core</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-gutter-lg text-on-surface-variant">Operating Voltage</td>
+                <td class="py-3.5 pr-gutter-lg font-mono text-mono-md text-primary">3.3V Logic (5V USB-C Input)</td>
+                <td class="py-3.5 text-on-surface-variant">AMS1117-3.3 LDO onboard</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-gutter-lg text-on-surface-variant">Bus Interfaces</td>
+                <td class="py-3.5 pr-gutter-lg font-mono text-mono-md text-on-surface">3x UART, 3x SPI, 2x I2C, 16x PWM</td>
+                <td class="py-3.5 text-on-surface-variant">12-bit SAR ADC (18 channels)</td>
+              </tr>
+              <tr>
+                <td class="py-3.5 pr-gutter-lg text-on-surface-variant">Dimensions &amp; Weight</td>
+                <td class="py-3.5 pr-gutter-lg font-mono text-mono-md text-on-surface">51.5 × 28.3 × 11.2 mm • 12g</td>
+                <td class="py-3.5 text-on-surface-variant">2.54mm breadboard-friendly pitch</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tab Panel 2: Pinout Diagram -->
+        <div id="panel-pinout" role="tabpanel" aria-labelledby="tab-btn-pinout" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-7 rounded bg-surface-container-low border border-outline-variant p-gutter-md flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBM86w0YtTOaVj0R15awpwY4QGcfibW_pouifOfuxSYmqvFLn7w7q4_YNwa3ZHLHNAEBae9AU724BBTTIUisP6Hyo-9Er3Iqt8e7hyv-MUlJiZgArfpYMjuQWF-26wAdlXCxS2IHvGGHsNB-LbqF8bmprPfFJp_MwT0EnbP-05uP_zQkS8M12Hdtt0jDZd1eUdvKutXQUl_u5-hAfd3zpKk4zjqVqj9pXjFkNW2Z97rbthTx1XOoHKuBEM4_4Bw" alt="ESP32-WROOM-32 38-pin hardware pinout schematic" class="w-full max-h-[380px] object-contain rounded" data-stitch-original-src="307ea708146c6d7a===../../images/esp32_pinout_diagram.jpg">
+          </div>
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">38-Pin GPIO Mapping</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              All digital GPIOs operate strictly at 3.3V logic levels. Strapping pins (GPIO0, GPIO2, GPIO12, GPIO15) control boot mode; avoid pulling GPIO12 high during reset.
+            </p>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <span class="px-3 py-1 rounded-full bg-primary-container border border-primary/40 font-mono text-label-md text-on-primary-container">I2C Default: SDA 21 / SCL 22</span>
+              <span class="px-3 py-1 rounded-full bg-secondary-container border border-secondary/40 font-mono text-label-md text-on-secondary-container">Input-Only: GPIO 34–39</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- MINIMAL DARK FOOTER (Shared Shell) -->
+    <footer class="border-t border-outline bg-surface-container-low/95">
+      <div class="max-w-[1360px] mx-auto px-gutter-lg py-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">precision_manufacturing</span>
+            <span data-design-text-token="title-md" class="font-display text-title-md text-on-surface">ROBOCORE</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Precision robotics hardware &amp; embedded telemetry.</p>
+        </div>
+
+        <form class="flex flex-wrap items-center gap-gutter-sm w-full lg:w-auto">
+          <input type="email" required aria-label="Engineering dispatch email" placeholder="engineer@robocore.io" class="w-full sm:w-64 bg-surface-container border border-outline rounded px-3.5 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+          <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:brightness-110 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Subscribe</span>
+          </button>
+        </form>
+
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#panel-specs" class="inline-flex items-center gap-1.5 font-mono text-label-md text-primary hover:underline">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-md">Datasheet Docs</span>
+          </a>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="#top" aria-label="ROBOCORE GitHub" class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            </a>
+            <a href="#top" aria-label="ROBOCORE Hardware Forum" class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const yawSlider = document.getElementById('viewer-yaw-slider');
+      const yawReadout = document.getElementById('viewer-yaw-readout');
+      const viewerImg = document.getElementById('viewer-3d-img');
+      const zoomBtn = document.getElementById('viewer-zoom-btn');
+      const wireframeBtn = document.getElementById('viewer-wireframe-btn');
+      const wireframeLayer = document.getElementById('wireframe-layer');
+      let zoomed = false;
+
+      function applyTransform() {
+        if (!viewerImg) return;
+        const deg = yawSlider ? Number(yawSlider.value) : 0;
+        const scale = zoomed ? 1.18 : 1;
+        viewerImg.style.transform = `perspective(1000px) rotateY(${deg}deg) scale(${scale})`;
+      }
+
+      if (yawSlider && yawReadout) {
+        yawSlider.addEventListener('input', () => {
+          yawReadout.textContent = `${yawSlider.value}°`;
+          applyTransform();
+        });
+      }
+
+      if (zoomBtn) {
+        zoomBtn.addEventListener('click', () => {
+          zoomed = !zoomed;
+          zoomBtn.setAttribute('aria-pressed', String(zoomed));
+          applyTransform();
+        });
+      }
+
+      if (wireframeBtn && wireframeLayer) {
+        wireframeBtn.addEventListener('click', () => {
+          const active = wireframeBtn.getAttribute('aria-pressed') === 'true';
+          wireframeBtn.setAttribute('aria-pressed', String(!active));
+          wireframeLayer.hidden = active;
+        });
+      }
+
+      // Quantity & Add to Cart
+      const qtyDec = document.getElementById('qty-dec');
+      const qtyInc = document.getElementById('qty-inc');
+      const qtyValue = document.getElementById('qty-value');
+      const addToCartBtn = document.getElementById('pdp-add-to-cart');
+      const cartBadge = document.getElementById('cart-count-badge');
+      let qty = 1;
+      let cartCount = 2;
+
+      if (qtyDec && qtyValue) {
+        qtyDec.addEventListener('click', () => {
+          qty = Math.max(1, qty - 1);
+          qtyValue.textContent = String(qty);
+        });
+      }
+      if (qtyInc && qtyValue) {
+        qtyInc.addEventListener('click', () => {
+          qty += 1;
+          qtyValue.textContent = String(qty);
+        });
+      }
+      if (addToCartBtn && cartBadge) {
+        addToCartBtn.addEventListener('click', () => {
+          cartCount += qty;
+          cartBadge.textContent = String(cartCount);
+          const label = addToCartBtn.querySelector('[data-design-text-token]');
+          if (label) {
+            label.textContent = `Added (${qty}) ✓`;
+            setTimeout(() => { label.textContent = 'Add to Cart'; }, 1000);
+          }
+        });
+      }
+
+      // Tabs: Specs vs Pinout Diagram
+      const tabSpecs = document.getElementById('tab-btn-specs');
+      const tabPinout = document.getElementById('tab-btn-pinout');
+      const panelSpecs = document.getElementById('panel-specs');
+      const panelPinout = document.getElementById('panel-pinout');
+
+      function selectTab(showPinout) {
+        if (!tabSpecs || !tabPinout || !panelSpecs || !panelPinout) return;
+        tabSpecs.setAttribute('aria-selected', String(!showPinout));
+        tabPinout.setAttribute('aria-selected', String(showPinout));
+        panelSpecs.hidden = showPinout;
+        panelPinout.hidden = !showPinout;
+      }
+
+      if (tabSpecs) tabSpecs.addEventListener('click', () => selectTab(false));
+      if (tabPinout) tabPinout.addEventListener('click', () => selectTab(true));
+    })();
+  </script>
+
+
+</body></html>

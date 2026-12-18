@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart &amp; Checkout (Mobile) — ROBOCORE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f88616917c4ec16===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#07090E',
+        'electric-cyan': '#00F0FF',
+        'crimson-laser': '#FF3B30',
+        'primary': '#00F0FF',
+        'on-primary': '#002022',
+        'primary-container': '#00363A',
+        'on-primary-container': '#7DF4FF',
+        'secondary': '#FF3B30',
+        'on-secondary': '#212121',
+        'secondary-container': '#410001',
+        'on-secondary-container': '#FFDAD5',
+        'surface': '#07090E',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#0D111A',
+        'surface-container': '#111622',
+        'surface-container-high': '#1B2233',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#263147',
+        'outline-variant': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'error': '#FF3B30',
+        'on-error': '#212121',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen relative flex flex-col justify-between bg-surface cyber-grid-bg overflow-x-hidden">
+
+    <!-- Contextual Mobile Top Header -->
+    <header class="sticky top-0 z-50 w-full bg-surface/85 backdrop-blur-xl border-b border-outline px-gutter-md h-14 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../robocore-storefront-mobile/RobocoreStorefrontMobile.html" aria-label="Back to storefront" class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Hardware Cart</h1>
+      </div>
+      <span class="px-2.5 py-0.5 rounded-full bg-primary-container border border-primary/40 font-mono text-label-md text-on-primary-container tabular-nums">3 Items</span>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Line Items -->
+      <ul class="flex flex-col gap-gutter-sm">
+        <li class="p-3 rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDY3gG08TCOyafFdShz-DMORiG1Usl_KwGAZZlKR1PDHLDBQq5GXT3vFe2PYrvNKiWeiduw7IcZzBXx6eT0cK1VnmvjYApLDAjVSHhdJJDqQNF36MxhnwKLsxKPbhJmeVtIuwrQVIYpMjYA-KBoZ8ufQpTqD80oKScZ_FuIl89nBnK1o0Ed9LhncsDaSTiJXTI7F_u9vZBk7GTSZAMDWoG8LRoaVbU5_tCydE1MEIexuUoZ-6Lr8tW6cgk" alt="ESP32-WROOM-32 Dev Board" class="w-14 h-14 object-contain rounded bg-surface p-1 shrink-0" data-stitch-original-src="23595936eac6d8f2===../../images/prod_esp32_wroom.jpg">
+          <div class="flex-1 min-w-0">
+            <h2 class="font-title text-title-md text-on-surface">ESP32-WROOM-32 Dev Board</h2>
+            <span class="font-mono text-label-md text-on-surface-variant">Qty: 1 • RC-MCU-ESP32W</span>
+          </div>
+          <span class="font-mono text-mono-md text-primary tabular-nums">₹271</span>
+        </li>
+
+        <li class="p-3 rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAqtdJtS7yRjr9meW6sRQbC6aJvL9J0abYQQiGf2KStEdvVQE6iM_wXA3QkchTsyzdGwtLqODfYMycHR2bCLIJqWG65naKzRyKRfFeb-m_j8a9uKpOekpnunpJhhnBVMWcc8wXafan5UyxtOZKNWzRQv_3Doe9Ck1_Pb3svcW6U5ASImVWE4sRL2uWuBmtBNIt1P2bQJTVqHE-RnfURezlWFM7A_1NW0Be2q8Yt3Mi42_wsNJ-6mtM" alt="High-Torque 25kg Servo" class="w-14 h-14 object-contain rounded bg-surface p-1 shrink-0" data-stitch-original-src="4654e2a935d8a67a===../../images/prod_servo_25kg.jpg">
+          <div class="flex-1 min-w-0">
+            <h2 class="font-title text-title-md text-on-surface">High-Torque 25kg Servo</h2>
+            <span class="font-mono text-label-md text-on-surface-variant">Qty: 1 • RC-ACT-DS3225</span>
+          </div>
+          <span class="font-mono text-mono-md text-primary tabular-nums">₹939</span>
+        </li>
+
+        <li class="p-3 rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIA-dLsLBlBl6Sh5HYYNBkdLO_Lydvh1DnjIgIDa_UitNNhwJnODzHLdWbnM8ouK0VfWptw-6ZDRcMwJfwGL2ZMDhyffcsR8NqODSH9SE9YphZK6weX5y6eGy04EKVM_axA7luNUxzQdOHBDaSnyoPCKBmS1hwpM3nFcsagKTGhGWthmAVtrSRGhpixWPoj82rm877kvqR3Xr4wGL60zjflrRV46VxfI-td1MXGGALe3cV6gubFQ" alt="I2C 16x2 Backlit LCD Module" class="w-14 h-14 object-contain rounded bg-surface p-1 shrink-0" data-stitch-original-src="ce5d41f61ff5d36d===../../images/prod_lcd_16x2.jpg">
+          <div class="flex-1 min-w-0">
+            <h2 class="font-title text-title-md text-on-surface">I2C 16x2 Backlit LCD Module</h2>
+            <span class="font-mono text-label-md text-on-surface-variant">Qty: 1 • RC-DSP-LCD162</span>
+          </div>
+          <span class="font-mono text-mono-md text-primary tabular-nums">₹199</span>
+        </li>
+      </ul>
+
+      <!-- Shipping Card -->
+      <div class="p-3.5 rounded-md bg-surface-container/65 border border-outline flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">local_shipping</span>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface">IIT Bombay Robotics Lab, Powai, Mumbai 400076</span>
+          <span class="font-mono text-label-md text-success">ESD-Safe Express • FREE</span>
+        </div>
+      </div>
+
+      <!-- GSTIN -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="mobile-gstin" class="font-mono text-label-md text-on-surface-variant">GSTIN (OPTIONAL)</label>
+        <input id="mobile-gstin" type="text" placeholder="27AABCU9603R1ZM" class="w-full bg-surface-container border border-outline rounded px-3 py-2 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant/60">
+      </div>
+
+      <!-- Payment Selector -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-mono text-label-md text-on-surface-variant">PAYMENT METHOD</span>
+        <div class="grid grid-cols-3 gap-gutter-xs">
+          <button type="button" class="py-2 rounded bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-md">UPI / QR</button>
+          <button type="button" class="py-2 rounded bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-md">Card</button>
+          <button type="button" class="py-2 rounded bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-md">NetBank</button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Sticky Bottom Checkout Bar -->
+    <footer class="sticky bottom-0 z-40 bg-surface-container/95 backdrop-blur-xl border-t border-outline p-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <span class="font-body text-body-md text-on-surface-variant">Total (incl. 18% GST)</span>
+        <span class="font-mono text-mono-lg text-primary tabular-nums">₹1,409</span>
+      </div>
+      <a href="../order-confirmation/OrderConfirmation.html" class="w-full h-12 rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-[0_0_24px_rgba(0,240,255,0.35)]">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+        <span>Place Order • ₹1,409</span>
+      </a>
+    </footer>
+
+  </div>
+
+
+</body></html>

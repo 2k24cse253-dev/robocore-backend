@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart &amp; Checkout Drawer — ROBOCORE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f88616917c4ec16===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#07090E',
+        'electric-cyan': '#00F0FF',
+        'crimson-laser': '#FF3B30',
+        'primary': '#00F0FF',
+        'on-primary': '#002022',
+        'primary-container': '#00363A',
+        'on-primary-container': '#7DF4FF',
+        'secondary': '#FF3B30',
+        'on-secondary': '#212121',
+        'secondary-container': '#410001',
+        'on-secondary-container': '#FFDAD5',
+        'surface': '#07090E',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#0D111A',
+        'surface-container': '#111622',
+        'surface-container-high': '#1B2233',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#263147',
+        'outline-variant': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'error': '#FF3B30',
+        'on-error': '#212121',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen relative flex bg-surface cyber-grid-bg overflow-x-hidden">
+
+    <!-- Background Storefront Preview (Dimmed behind Drawer) -->
+    <div aria-hidden="true" class="flex-1 flex flex-col opacity-40 pointer-events-none select-none">
+      <header class="w-full bg-surface/80 border-b border-outline">
+        <div class="max-w-[1360px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded bg-primary-container border border-primary/50 flex items-center justify-center">
+              <span class="material-symbols-outlined text-primary text-[20px]">precision_manufacturing</span>
+            </div>
+            <span class="font-display text-title-lg tracking-wider text-on-surface">ROBOCORE</span>
+          </div>
+          <div class="h-10 w-80 rounded bg-surface-container border border-outline"></div>
+          <div class="h-10 w-24 rounded bg-surface-container border border-outline"></div>
+        </div>
+      </header>
+
+      <div class="max-w-[1360px] mx-auto px-gutter-lg py-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center w-full">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+          <span class="font-mono text-label-md text-primary">INDUSTRIAL GRADE • REV 4.2 HARDWARE</span>
+          <p class="font-display text-display-xl text-on-surface">BUILD THE NEXT MACHINE</p>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose">Precision-grade microcontrollers, solid-state LiDAR, and brushless actuators engineered for autonomous robotics.</p>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="rounded-md bg-surface-container/65 border border-outline p-gutter-lg flex items-center justify-center">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDS6oQ1_uIugsOWAhRSK3BAw_rcseDDDxn0mAcZ7q84TTOXEBKh4ZgpJPaIuhsr84Z7HR-XNGVeQ6x8iGNNyz7Q6QmKZ1JTT2j2YVlVFFUL9IJzMtMFzzhfLCZwZYyVSxXMf47Kl6uh_xsR-ICrB6O1RcQhuZEqnapbCvleFb7qrKcJXuty2TXjBQW0i7cZQRuhGLvm8HH1UlCOhl1JccVPVkMsmgozilZezRh2F5Fcbszrf955QKlQ3LY" alt class="w-full max-h-[320px] object-contain" data-stitch-original-src="bf545609a5b4f08a===../../images/hero_esp32_servo.jpg">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dark Backdrop Scrim -->
+    <div aria-hidden="true" class="fixed inset-0 z-40 bg-surface/65 backdrop-blur-sm"></div>
+
+    <!-- SHOPPING CART & CHECKOUT DRAWER -->
+    <aside aria-label="Shopping Cart and Checkout" class="relative z-50 ml-auto w-full max-w-[500px] min-h-screen bg-surface-container/95 backdrop-blur-xl border-l border-outline shadow-[inset_1px_0_0_rgba(255,255,255,0.08),-24px_0_64px_rgba(0,0,0,0.85)] p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+      <!-- Top Section: Header & Line Items -->
+      <div class="flex flex-col gap-gutter-lg">
+        <header class="flex items-center justify-between gap-gutter-sm pb-gutter-md border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">shopping_cart</span>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Hardware Cart</h1>
+            <span id="drawer-item-count" class="px-2 py-0.5 rounded-full bg-primary-container border border-primary/40 font-mono text-label-md text-on-primary-container tabular-nums">3</span>
+          </div>
+          <a href="../robocore-storefront/RobocoreStorefront.html" aria-label="Close cart and return to storefront" class="w-9 h-9 rounded bg-surface-container-high border border-outline flex items-center justify-center text-on-surface-variant hover:text-primary hover:border-primary transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </a>
+        </header>
+
+        <!-- Cart Items -->
+        <ul id="drawer-cart-list" class="flex flex-col gap-gutter-md">
+
+          <!-- Item 1 -->
+          <li data-cart-item data-unit-price="271" class="p-gutter-md rounded-md bg-surface-container-low/90 border border-outline-variant flex items-center gap-gutter-md">
+            <div class="w-16 h-16 rounded bg-surface border border-outline-variant p-1.5 flex items-center justify-center shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDY3gG08TCOyafFdShz-DMORiG1Usl_KwGAZZlKR1PDHLDBQq5GXT3vFe2PYrvNKiWeiduw7IcZzBXx6eT0cK1VnmvjYApLDAjVSHhdJJDqQNF36MxhnwKLsxKPbhJmeVtIuwrQVIYpMjYA-KBoZ8ufQpTqD80oKScZ_FuIl89nBnK1o0Ed9LhncsDaSTiJXTI7F_u9vZBk7GTSZAMDWoG8LRoaVbU5_tCydE1MEIexuUoZ-6Lr8tW6cgk" alt="ESP32-WROOM-32 Dev Board" class="w-full h-full object-contain" data-stitch-original-src="23595936eac6d8f2===../../images/prod_esp32_wroom.jpg">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">ESP32-WROOM-32 Dev Board</h2>
+                  <span class="font-mono text-label-md text-on-surface-variant">SKU: RC-MCU-ESP32W</span>
+                </div>
+                <button type="button" data-remove-item aria-label="Remove ESP32-WROOM-32 Dev Board" class="text-on-surface-variant hover:text-secondary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <div class="inline-flex items-center rounded bg-surface-container-high border border-outline h-8">
+                  <button type="button" data-qty-dec aria-label="Decrease quantity" class="w-7 h-full flex items-center justify-center text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span data-qty-val class="w-7 text-center font-mono text-label-md text-on-surface tabular-nums">1</span>
+                  <button type="button" data-qty-inc aria-label="Increase quantity" class="w-7 h-full flex items-center justify-center text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span data-line-total class="font-mono text-mono-md text-primary tabular-nums">₹271</span>
+              </div>
+            </div>
+          </li>
+
+          <!-- Item 2 -->
+          <li data-cart-item data-unit-price="939" class="p-gutter-md rounded-md bg-surface-container-low/90 border border-outline-variant flex items-center gap-gutter-md">
+            <div class="w-16 h-16 rounded bg-surface border border-outline-variant p-1.5 flex items-center justify-center shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAqtdJtS7yRjr9meW6sRQbC6aJvL9J0abYQQiGf2KStEdvVQE6iM_wXA3QkchTsyzdGwtLqODfYMycHR2bCLIJqWG65naKzRyKRfFeb-m_j8a9uKpOekpnunpJhhnBVMWcc8wXafan5UyxtOZKNWzRQv_3Doe9Ck1_Pb3svcW6U5ASImVWE4sRL2uWuBmtBNIt1P2bQJTVqHE-RnfURezlWFM7A_1NW0Be2q8Yt3Mi42_wsNJ-6mtM" alt="High-Torque 25kg Servo" class="w-full h-full object-contain" data-stitch-original-src="4654e2a935d8a67a===../../images/prod_servo_25kg.jpg">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">High-Torque 25kg Servo</h2>
+                  <span class="font-mono text-label-md text-on-surface-variant">SKU: RC-ACT-DS3225</span>
+                </div>
+                <button type="button" data-remove-item aria-label="Remove High-Torque 25kg Servo" class="text-on-surface-variant hover:text-secondary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <div class="inline-flex items-center rounded bg-surface-container-high border border-outline h-8">
+                  <button type="button" data-qty-dec aria-label="Decrease quantity" class="w-7 h-full flex items-center justify-center text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span data-qty-val class="w-7 text-center font-mono text-label-md text-on-surface tabular-nums">1</span>
+                  <button type="button" data-qty-inc aria-label="Increase quantity" class="w-7 h-full flex items-center justify-center text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span data-line-total class="font-mono text-mono-md text-primary tabular-nums">₹939</span>
+              </div>
+            </div>
+          </li>
+
+          <!-- Item 3 -->
+          <li data-cart-item data-unit-price="199" class="p-gutter-md rounded-md bg-surface-container-low/90 border border-outline-variant flex items-center gap-gutter-md">
+            <div class="w-16 h-16 rounded bg-surface border border-outline-variant p-1.5 flex items-center justify-center shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIA-dLsLBlBl6Sh5HYYNBkdLO_Lydvh1DnjIgIDa_UitNNhwJnODzHLdWbnM8ouK0VfWptw-6ZDRcMwJfwGL2ZMDhyffcsR8NqODSH9SE9YphZK6weX5y6eGy04EKVM_axA7luNUxzQdOHBDaSnyoPCKBmS1hwpM3nFcsagKTGhGWthmAVtrSRGhpixWPoj82rm877kvqR3Xr4wGL60zjflrRV46VxfI-td1MXGGALe3cV6gubFQ" alt="I2C 16x2 Backlit LCD Module" class="w-full h-full object-contain" data-stitch-original-src="ce5d41f61ff5d36d===../../images/prod_lcd_16x2.jpg">
+            </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">I2C 16x2 Backlit LCD Module</h2>
+                  <span class="font-mono text-label-md text-on-surface-variant">SKU: RC-DSP-LCD162</span>
+                </div>
+                <button type="button" data-remove-item aria-label="Remove I2C 16x2 Backlit LCD Module" class="text-on-surface-variant hover:text-secondary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <div class="flex items-center justify-between pt-1">
+                <div class="inline-flex items-center rounded bg-surface-container-high border border-outline h-8">
+                  <button type="button" data-qty-dec aria-label="Decrease quantity" class="w-7 h-full flex items-center justify-center text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span data-qty-val class="w-7 text-center font-mono text-label-md text-on-surface tabular-nums">1</span>
+                  <button type="button" data-qty-inc aria-label="Increase quantity" class="w-7 h-full flex items-center justify-center text-on-surface-variant hover:text-primary">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+                <span data-line-total class="font-mono text-mono-md text-primary tabular-nums">₹199</span>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- Bottom Section: Express Checkout Details & Order Action -->
+      <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+
+        <!-- Shipping Destination -->
+        <div class="p-3 rounded bg-surface-container-low border border-outline-variant flex items-start justify-between gap-gutter-sm">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">local_shipping</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">IIT Bombay Robotics Lab, Powai, Mumbai 400076</span>
+              <span class="font-mono text-label-md text-success">ESD-Safe Same-Day Dispatch Available</span>
+            </div>
+          </div>
+          <button type="button" class="font-mono text-label-md text-primary hover:underline shrink-0">Edit</button>
+        </div>
+
+        <!-- Optional GSTIN Input -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="gstin-input" class="font-mono text-label-md text-on-surface-variant">GSTIN FOR TAX INVOICE (OPTIONAL)</label>
+          <input id="gstin-input" type="text" placeholder="27AABCU9603R1ZM" class="w-full bg-surface-container-low border border-outline rounded px-3 py-2 font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-0">
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-label-md text-on-surface-variant">PAYMENT METHOD</span>
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <button type="button" data-pay-btn aria-pressed="true" class="py-2 px-2 rounded bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-md transition-colors">UPI / QR</button>
+            <button type="button" data-pay-btn aria-pressed="false" class="py-2 px-2 rounded bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-md hover:text-primary transition-colors">Card</button>
+            <button type="button" data-pay-btn aria-pressed="false" class="py-2 px-2 rounded bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-md hover:text-primary transition-colors">NetBanking</button>
+          </div>
+        </div>
+
+        <!-- Cost Breakdown -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+            <span>Subtotal (incl. 18% GST)</span>
+            <span id="checkout-subtotal" class="font-mono text-mono-md text-on-surface tabular-nums">₹1,409</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+            <span>ESD-Safe Express Shipping</span>
+            <span class="font-mono text-label-md text-success">FREE</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-label text-label-lg text-on-surface">Total Payable</span>
+            <span id="checkout-total" class="font-mono text-mono-lg text-primary tabular-nums">₹1,409</span>
+          </div>
+        </div>
+
+        <!-- Primary Glowing Checkout CTA -->
+        <button id="place-order-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-12 px-gutter-lg rounded bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm shadow-[0_0_24px_rgba(0,240,255,0.35)] hover:brightness-110 active:scale-[0.98] transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+          <span id="place-order-label" data-design-text-token="label-lg">Place Order • ₹1,409</span>
+        </button>
+
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const list = document.getElementById('drawer-cart-list');
+      const countBadge = document.getElementById('drawer-item-count');
+      const subtotalEl = document.getElementById('checkout-subtotal');
+      const totalEl = document.getElementById('checkout-total');
+      const orderLabel = document.getElementById('place-order-label');
+      const placeOrderBtn = document.getElementById('place-order-btn');
+
+      function recalc() {
+        const items = Array.from(document.querySelectorAll('[data-cart-item]'));
+        let total = 0;
+        let count = 0;
+        items.forEach((item) => {
+          const unit = Number(item.getAttribute('data-unit-price') || 0);
+          const qtyEl = item.querySelector('[data-qty-val]');
+          const lineEl = item.querySelector('[data-line-total]');
+          const qty = qtyEl ? Number(qtyEl.textContent || 1) : 1;
+          const lineTotal = unit * qty;
+          total += lineTotal;
+          count += qty;
+          if (lineEl) lineEl.textContent = `₹${lineTotal.toLocaleString('en-IN')}`;
+        });
+        if (countBadge) countBadge.textContent = String(count);
+        if (subtotalEl) subtotalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+        if (totalEl) totalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+        if (orderLabel) orderLabel.textContent = `Place Order • ₹${total.toLocaleString('en-IN')}`;
+      }
+
+      if (list) {
+        list.addEventListener('click', (e) => {
+          const target = e.target;
+          const item = target.closest('[data-cart-item]');
+          if (!item) return;
+          const qtyEl = item.querySelector('[data-qty-val]');
+          if (target.closest('[data-qty-inc]') && qtyEl) {
+            qtyEl.textContent = String(Number(qtyEl.textContent) + 1);
+            recalc();
+          } else if (target.closest('[data-qty-dec]') && qtyEl) {
+            const next = Math.max(1, Number(qtyEl.textContent) - 1);
+            qtyEl.textContent = String(next);
+            recalc();
+          } else if (target.closest('[data-remove-item]')) {
+            item.remove();
+            recalc();
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-pay-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-pay-btn]').forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'py-2 px-2 rounded bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-md hover:text-primary transition-colors';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'py-2 px-2 rounded bg-primary-container border border-primary/60 text-on-primary-container font-label text-label-md transition-colors';
+        });
+      });
+
+      if (placeOrderBtn && orderLabel) {
+        placeOrderBtn.addEventListener('click', () => {
+          orderLabel.textContent = 'Order Confirmed ✓';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROBOCORE — Mobile Storefront</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8f88616917c4ec16===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-bg': '#07090E',
+        'electric-cyan': '#00F0FF',
+        'crimson-laser': '#FF3B30',
+        'primary': '#00F0FF',
+        'on-primary': '#002022',
+        'primary-container': '#00363A',
+        'on-primary-container': '#7DF4FF',
+        'secondary': '#FF3B30',
+        'on-secondary': '#212121',
+        'secondary-container': '#410001',
+        'on-secondary-container': '#FFDAD5',
+        'surface': '#07090E',
+        'on-surface': '#F8FAFC',
+        'surface-container-low': '#0D111A',
+        'surface-container': '#111622',
+        'surface-container-high': '#1B2233',
+        'on-surface-variant': '#94A3B8',
+        'outline': '#263147',
+        'outline-variant': '#1E293B',
+        'success': '#10B981',
+        'on-success': '#022C22',
+        'error': '#FF3B30',
+        'on-error': '#212121',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .cyber-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen relative flex flex-col bg-surface cyber-grid-bg overflow-x-hidden">
+
+    <!-- Mobile Sticky Glass Header -->
+    <header class="sticky top-0 z-50 w-full bg-surface/85 backdrop-blur-xl border-b border-outline px-gutter-md py-3 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <a href="#top" class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-primary-container border border-primary/50 flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">precision_manufacturing</span>
+          </div>
+          <span data-design-text-token="title-md" class="font-display text-title-md tracking-wider text-on-surface">ROBOCORE</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" aria-label="Wishlist" class="w-9 h-9 rounded bg-surface-container border border-outline flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+          </button>
+          <a href="../cart-checkout-mobile/CartCheckoutMobile.html" class="inline-flex items-center gap-1.5 px-3 h-9 rounded bg-surface-container border border-outline text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">shopping_cart</span>
+            <span id="mobile-cart-badge" class="px-1.5 py-0.5 rounded-full bg-primary text-on-primary font-mono text-label-md tabular-nums">3</span>
+          </a>
+        </div>
+      </div>
+
+      <form role="search" class="relative flex items-center bg-surface-container/90 border border-outline rounded">
+        <input id="mobile-search-input" type="search" aria-label="Search robotics components" placeholder="Search Arduino, ESP32, LiDAR, servos..." class="w-full bg-transparent border-0 text-on-surface placeholder:text-on-surface-variant font-body text-body-md py-1.5 pl-3 pr-9 focus:ring-0">
+        <button type="submit" aria-label="Submit search" class="absolute right-2.5 text-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+        </button>
+      </form>
+    </header>
+
+    <main id="top" class="flex-1 flex flex-col gap-gutter-xl pb-10">
+
+      <!-- Hero Section (Mobile Stacked) -->
+      <section class="px-gutter-md pt-6 flex flex-col gap-gutter-md">
+        <div class="inline-flex self-start items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container/90 border border-outline text-primary font-mono text-label-md">
+          <span class="material-symbols-outlined text-[14px] text-secondary" aria-hidden="true">bolt</span>
+          <span>REV 4.2 HARDWARE</span>
+        </div>
+
+        <h1 data-design-text-token="display-xl-mobile" class="font-display text-display-xl-mobile text-on-surface tracking-tight text-balance">
+          BUILD THE NEXT MACHINE
+        </h1>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Precision microcontrollers, LiDAR modules, and high-torque actuators shipped same day across India.
+        </p>
+
+        <!-- Floating 3D Showcase Frame -->
+        <div class="relative rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-primary">ESP32-S3 + SERVO</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-surface-container-high border border-primary/50 font-mono text-label-md text-on-surface">360°</span>
+          </div>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDS6oQ1_uIugsOWAhRSK3BAw_rcseDDDxn0mAcZ7q84TTOXEBKh4ZgpJPaIuhsr84Z7HR-XNGVeQ6x8iGNNyz7Q6QmKZ1JTT2j2YVlVFFUL9IJzMtMFzzhfLCZwZYyVSxXMf47Kl6uh_xsR-ICrB6O1RcQhuZEqnapbCvleFb7qrKcJXuty2TXjBQW0i7cZQRuhGLvm8HH1UlCOhl1JccVPVkMsmgozilZezRh2F5Fcbszrf955QKlQ3LY" alt="ESP32-S3 and CNC servo assembly" class="w-full h-52 object-contain rounded drop-shadow-[0_16px_24px_rgba(0,0,0,0.8)]" data-stitch-original-src="bf545609a5b4f08a===../../images/hero_esp32_servo.jpg">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-primary/40 font-mono text-label-md text-on-surface">240MHz</span>
+            <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-secondary/40 font-mono text-label-md text-on-surface">IP67 Sealed</span>
+            <span class="px-2.5 py-1 rounded-full bg-surface-container-high border border-primary/40 font-mono text-label-md text-on-surface">0.02°</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="#mobile-catalog" class="py-3 px-gutter-md rounded bg-primary text-on-primary font-label text-label-lg text-center shadow-[0_0_20px_rgba(0,240,255,0.28)]">
+            Explore Parts
+          </a>
+          <a href="../esp32-product-detail/Esp32ProductDetail.html" class="py-3 px-gutter-md rounded bg-surface-container border border-outline text-on-surface font-label text-label-lg text-center">
+            3D Preview
+          </a>
+        </div>
+      </section>
+
+      <!-- 2-Column Compact Category Bento Grid -->
+      <section class="px-gutter-md flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Subsystems</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm items-stretch">
+          <div class="h-full p-gutter-md rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">developer_board</span>
+            <h3 class="font-title text-title-md text-on-surface">Microcontrollers</h3>
+            <span class="font-mono text-label-md text-primary">42 SKUs</span>
+          </div>
+          <div class="h-full p-gutter-md rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">sensors</span>
+            <h3 class="font-title text-title-md text-on-surface">Sensors &amp; Vision</h3>
+            <span class="font-mono text-label-md text-primary">36 SKUs</span>
+          </div>
+          <div class="h-full p-gutter-md rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">settings_motion_mode</span>
+            <h3 class="font-title text-title-md text-on-surface">Actuators</h3>
+            <span class="font-mono text-label-md text-secondary">28 SKUs</span>
+          </div>
+          <div class="h-full p-gutter-md rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">battery_charging_full</span>
+            <h3 class="font-title text-title-md text-on-surface">Power &amp; LCDs</h3>
+            <span class="font-mono text-label-md text-primary">31 SKUs</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Components (Mobile Product List) -->
+      <section id="mobile-catalog" class="px-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Featured Parts</h2>
+          <span class="font-mono text-label-md text-on-surface-variant">6 SKUs</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+
+          <!-- Card 1 -->
+          <article class="p-gutter-md rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+              <span class="font-mono text-label-md text-primary">★ 4.9</span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDY3gG08TCOyafFdShz-DMORiG1Usl_KwGAZZlKR1PDHLDBQq5GXT3vFe2PYrvNKiWeiduw7IcZzBXx6eT0cK1VnmvjYApLDAjVSHhdJJDqQNF36MxhnwKLsxKPbhJmeVtIuwrQVIYpMjYA-KBoZ8ufQpTqD80oKScZ_FuIl89nBnK1o0Ed9LhncsDaSTiJXTI7F_u9vZBk7GTSZAMDWoG8LRoaVbU5_tCydE1MEIexuUoZ-6Lr8tW6cgk" alt="ESP32-WROOM-32 Dev Board" class="w-20 h-20 object-contain rounded bg-surface-container-low p-1.5 shrink-0" data-stitch-original-src="23595936eac6d8f2===../../images/prod_esp32_wroom.jpg">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface">ESP32-WROOM-32 Dev Board</h3>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">3.3V</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">WiFi/BLE</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+              <span class="font-mono text-mono-lg text-primary tabular-nums">₹271</span>
+              <button type="button" data-mobile-add class="px-3.5 py-1.5 rounded bg-surface-container-high border border-outline text-primary font-label text-label-md">Quick Add +</button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="p-gutter-md rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+              <span class="font-mono text-label-md text-primary">★ 4.9</span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1WIAn73Z_gaUzanlPDlyC2PofWivLGNQbSwXihU72vLQSgDfrDnGFgpJDVeA4azMtzoT5oD-TXGeh24Fi7xiwYo5ycuGsoqUOSXEj5UCr_P_OphWF2D346m4E0QPl_SMRB0wbxG7UGQ_rRUdzjVS5ueRcBoQu-G1GHrSINw6EnpPsIFrJVyWahnScQY2E9cOY5eL8DleORnGznoFFTSoQ9P13oZpNTgoFo0UgzOoXogYvBdvotBcSdynAHeQ" alt="Arduino UNO R4 WiFi" class="w-20 h-20 object-contain rounded bg-surface-container-low p-1.5 shrink-0" data-stitch-original-src="2f858f5c2c4b7a77===../../images/prod_arduino_uno_r4.jpg">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface">Arduino UNO R4 WiFi</h3>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">5V/24V</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">Qwiic</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+              <span class="font-mono text-mono-lg text-primary tabular-nums">₹2,360</span>
+              <button type="button" data-mobile-add class="px-3.5 py-1.5 rounded bg-surface-container-high border border-outline text-primary font-label text-label-md">Quick Add +</button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="p-gutter-md rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+              <span class="font-mono text-label-md text-primary">★ 4.8</span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAqtdJtS7yRjr9meW6sRQbC6aJvL9J0abYQQiGf2KStEdvVQE6iM_wXA3QkchTsyzdGwtLqODfYMycHR2bCLIJqWG65naKzRyKRfFeb-m_j8a9uKpOekpnunpJhhnBVMWcc8wXafan5UyxtOZKNWzRQv_3Doe9Ck1_Pb3svcW6U5ASImVWE4sRL2uWuBmtBNIt1P2bQJTVqHE-RnfURezlWFM7A_1NW0Be2q8Yt3Mi42_wsNJ-6mtM" alt="High-Torque 25kg Servo" class="w-20 h-20 object-contain rounded bg-surface-container-low p-1.5 shrink-0" data-stitch-original-src="4654e2a935d8a67a===../../images/prod_servo_25kg.jpg">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface">High-Torque 25kg Servo</h3>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">6.0–8.4V</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">270°</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+              <span class="font-mono text-mono-lg text-primary tabular-nums">₹939</span>
+              <button type="button" data-mobile-add class="px-3.5 py-1.5 rounded bg-surface-container-high border border-outline text-primary font-label text-label-md">Quick Add +</button>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="p-gutter-md rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+              <span class="font-mono text-label-md text-primary">★ 4.7</span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzBOFEC_yFsUgFbgSvn8pJLFugE9OKXd_IyvqRBQXx0CR1ik7_X4hrzXamTtc6QrH4usp9a4NNZ-4B-3OBLfkFWoMEeCLAjdfJSlZbTfKu4eA-ZhX2r10sbbxsys8DyW-XJTKxFJOWbYsXjNBsSYV8pBadt2FBOr9k2juXukz-fBMrdfxR1YwZniRFEl1RsMJxZ38DeVXSdT4KDt_Dq3-uUMC0HS0Gy_o6Ii6itqqtcegsNwVr1eyypA" alt="35mm Piezoelectric Disc Pack (5x)" class="w-20 h-20 object-contain rounded bg-surface-container-low p-1.5 shrink-0" data-stitch-original-src="baf8aa049f767d88===../../images/prod_piezo_pack.jpg">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface">35mm Piezo Disc Pack (5x)</h3>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">0–15V</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">Analog</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+              <span class="font-mono text-mono-lg text-primary tabular-nums">₹145</span>
+              <button type="button" data-mobile-add class="px-3.5 py-1.5 rounded bg-surface-container-high border border-outline text-primary font-label text-label-md">Quick Add +</button>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="p-gutter-md rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+              <span class="font-mono text-label-md text-primary">★ 4.8</span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIA-dLsLBlBl6Sh5HYYNBkdLO_Lydvh1DnjIgIDa_UitNNhwJnODzHLdWbnM8ouK0VfWptw-6ZDRcMwJfwGL2ZMDhyffcsR8NqODSH9SE9YphZK6weX5y6eGy04EKVM_axA7luNUxzQdOHBDaSnyoPCKBmS1hwpM3nFcsagKTGhGWthmAVtrSRGhpixWPoj82rm877kvqR3Xr4wGL60zjflrRV46VxfI-td1MXGGALe3cV6gubFQ" alt="I2C 16x2 Backlit LCD Module" class="w-20 h-20 object-contain rounded bg-surface-container-low p-1.5 shrink-0" data-stitch-original-src="ce5d41f61ff5d36d===../../images/prod_lcd_16x2.jpg">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface">I2C 16x2 Backlit LCD Module</h3>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">5.0V</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">I2C</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+              <span class="font-mono text-mono-lg text-primary tabular-nums">₹199</span>
+              <button type="button" data-mobile-add class="px-3.5 py-1.5 rounded bg-surface-container-high border border-outline text-primary font-label text-label-md">Quick Add +</button>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="p-gutter-md rounded-md bg-surface-container/65 backdrop-blur-xl border border-outline flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full bg-success/15 text-success font-mono text-label-md border border-success/30">In Stock</span>
+              <span class="font-mono text-label-md text-primary">★ 4.9</span>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCit37nvKADz-IyLp1LkSbN4OFA0I9J7TbntRjfppJilKc1NCqfXBeklRtmbjtCOLHTpshmIoSGw-5ZcUfZgNmq0_CJyQ4dO-CtRlNitb8Bz8YsLZjLLRjqBKDrLXiOvXkXA5fVL5eYIePnse6uWBzQlSGQVyj25Pn8SVaRDcCC8U_x-epm6RyuJceTempd31u2Bu_p1SYgygB6GcWT2AtvrblvnAdAXjT73wmZDoVOWOSuE7DkA" alt="Infrared Obstacle Sensor Array" class="w-20 h-20 object-contain rounded bg-surface-container-low p-1.5 shrink-0" data-stitch-original-src="e28f1ece30670a5f===../../images/prod_ir_array.jpg">
+              <div class="flex-1 flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-md text-on-surface">Infrared Obstacle Sensor Array</h3>
+                <div class="flex flex-wrap gap-1">
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">3.3–5V</span>
+                  <span class="px-2 py-0.5 rounded-full bg-surface-container-high border border-outline font-mono text-label-md text-on-surface-variant">8-Ch</span>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+              <span class="font-mono text-mono-lg text-primary tabular-nums">₹319</span>
+              <button type="button" data-mobile-add class="px-3.5 py-1.5 rounded bg-surface-container-high border border-outline text-primary font-label text-label-md">Quick Add +</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Protocol Marquee Strip -->
+      <div class="w-full border-y border-outline bg-surface-container-low/90 py-3 overflow-hidden">
+        <div class="marquee-track">
+          <span class="font-mono text-mono-md text-primary tracking-widest px-6">SPI • I2C • UART • PWM • CAN BUS • ROS2 READY</span>
+          <span class="font-mono text-mono-md text-on-surface-variant tracking-widest px-6">SPI • I2C • UART • PWM • CAN BUS • ROS2 READY</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Compact Mobile Footer -->
+    <footer class="border-t border-outline bg-surface-container-low/95 px-gutter-md py-6 flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="font-display text-title-md text-on-surface">ROBOCORE</span>
+        <a href="../esp32-product-detail/Esp32ProductDetail.html" class="font-mono text-label-md text-primary">Datasheet Docs</a>
+      </div>
+      <form class="flex gap-gutter-xs">
+        <input type="email" placeholder="engineer@robocore.io" class="flex-1 bg-surface-container border border-outline rounded px-3 py-2 text-body-md text-on-surface placeholder:text-on-surface-variant">
+        <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-md">Join</button>
+      </form>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const badge = document.getElementById('mobile-cart-badge');
+      let count = 3;
+      document.querySelectorAll('[data-mobile-add]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          count += 1;
+          if (badge) badge.textContent = String(count);
+          btn.textContent = 'Added ✓';
+          setTimeout(() => { btn.textContent = 'Quick Add +'; }, 900);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
